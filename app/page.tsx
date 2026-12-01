@@ -50,11 +50,14 @@ function Navbar() {
         <div className="flex items-center gap-[clamp(16px,1.75vw,28px)] text-[15px] font-semibold whitespace-nowrap"><RightMenu /></div>
         <BookingLink />
       </nav>
-      <nav className="desktop-nav:hidden" aria-label="Navigasi utama">
+      <nav className="relative desktop-nav:hidden" aria-label="Navigasi utama">
+        <Link className="absolute top-0 left-4 flex h-[60px] items-center" href="/" aria-label="CW Transport, Home">
+          <Image src="/logo.png" alt="CW Transport" width={84} height={39} />
+        </Link>
         <details>
           <summary
             aria-label="Menu navigasi"
-            className="my-1.5 mr-4 ml-auto grid size-12 cursor-pointer list-none place-items-center text-ocean [&::-webkit-details-marker]:hidden"
+            className="mr-4 ml-auto grid h-[60px] w-12 cursor-pointer list-none place-items-center text-ocean [&::-webkit-details-marker]:hidden"
           >
             <span className="h-0.5 w-6 bg-current shadow-[0_-7px_currentColor,0_7px_currentColor]" aria-hidden="true" />
           </summary>
