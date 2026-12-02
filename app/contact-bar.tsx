@@ -17,7 +17,9 @@ const socialIcons = [
   },
 ];
 
-export default function ContactBar({ whatsapp }: { whatsapp: string }) {
+export default function ContactBar({ whatsapp, phone }: { whatsapp: string; phone: string }) {
+  const phoneLink = `tel:${phone.replace(/[^+\d]/g, "")}`;
+
   return (
     <div className="bg-ocean text-white">
       <div className="mx-auto flex min-h-[38px] max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-1.5 sm:px-8">
@@ -30,17 +32,17 @@ export default function ContactBar({ whatsapp }: { whatsapp: string }) {
             </li>
           ))}
         </ul>
-        <a href="tel:+628562711149" className="ml-auto inline-flex min-h-6 items-center gap-2 text-xs whitespace-nowrap hover:underline sm:text-sm md:hidden">
+        <a href={phoneLink} className="ml-auto inline-flex min-h-6 items-center gap-2 text-xs whitespace-nowrap hover:underline sm:text-sm md:hidden">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4">
             <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5l3 .7a2 2 0 0 1 1.7 2Z" />
           </svg>
-          +62 856-2711-149
+          {phone}
         </a>
         <span className="hidden text-sm md:block">
           <strong>CW Transport</strong> · Rental Mobil &amp; Wisata Jogja
         </span>
         <a href={whatsapp} className="hidden text-sm whitespace-nowrap hover:underline md:block">
-          WhatsApp&nbsp; +62 856-2711-149
+          WhatsApp&nbsp; {phone}
         </a>
       </div>
     </div>
