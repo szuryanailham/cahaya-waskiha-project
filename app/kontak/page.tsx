@@ -1,3 +1,4 @@
+import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
 import { mapsUrl, phone, whatsapp } from "../contact";
 import Navbar from "../navbar";
@@ -83,6 +84,7 @@ export default function ContactPage() {
           </div>
         </section>
       </main>
+      <SiteFooter />
     </>
   );
 }

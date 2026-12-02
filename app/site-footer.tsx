@@ -1,8 +1,8 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
-import { mapsUrl } from "./contact";
+import { mapsUrl, phone, whatsapp } from "./contact";
 
-export default async function SiteFooter({ whatsapp, phone }: { whatsapp: string; phone: string }) {
+export default async function SiteFooter() {
   "use cache";
   cacheLife("days");
 

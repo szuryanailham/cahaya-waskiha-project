@@ -1,3 +1,4 @@
+import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
 import { whatsapp } from "../contact";
 import Navbar from "../navbar";
@@ -43,6 +44,7 @@ export default function RentalMobilJogja() {
         </section>
         <UnitsSection whatsapp={whatsapp} catalog />
       </main>
+      <SiteFooter />
     </>
   );
 }

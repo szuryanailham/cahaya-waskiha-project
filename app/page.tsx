@@ -1,3 +1,4 @@
+import SiteFooter from "./site-footer";
 import AboutSection from "./about-section";
 import AdvantagesSection from "./advantages-section";
 import HeroSlider from "./hero-slider";
@@ -17,6 +18,7 @@ export default function Home() {
         <UnitsSection whatsapp={whatsapp} />
         <ToursSection whatsapp={whatsapp} />
       </main>
+      <SiteFooter />
     </>
   );
 }

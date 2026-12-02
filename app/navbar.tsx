@@ -52,7 +52,7 @@ function BookingLink() {
 
 export default function Navbar({ activePage }: { activePage: ActivePage }) {
   return (
-    <header id="atas" className="border-b border-ocean-line bg-white text-ocean-ink">
+    <header className="border-b border-ocean-line bg-white text-ocean-ink">
       <ContactBar whatsapp={whatsapp} phone={phone} />
       <nav className="relative mx-auto hidden max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-[clamp(24px,3vw,56px)] px-8 desktop-nav:grid" aria-label="Navigasi utama">
         <div className="flex items-center justify-end gap-[clamp(16px,1.75vw,28px)] text-[15px] font-semibold whitespace-nowrap"><LeftMenu activePage={activePage} /></div>
