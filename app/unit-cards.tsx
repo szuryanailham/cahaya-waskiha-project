@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { whatsappAvailabilityLink } from "./contact";
 
 const units = [
   { image: "/units/unit-1.png", name: "Grand Avanza / Xenia", price: "Rp 550.000" },
@@ -24,6 +23,7 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
       <ul className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {units.map((unit) => {
           const { image, name, price } = unit;
+          const message = `Halo CW Transport, saya ingin menanyakan ketersediaan dan harga sewa ${name} untuk perjalanan di Jogja. Bisa dibantu?`;
 
           return (
             <li key={image} className="flex flex-col overflow-hidden rounded-2xl border border-ocean-line bg-white shadow-sm shadow-ocean-ink/10">
@@ -58,7 +58,7 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
                   <span className="font-semibold text-ocean">{price}</span> / 12 jam
                 </p>
                 <a
-                  href={whatsappAvailabilityLink(whatsapp, name)}
+                  href={`${whatsapp}?text=${encodeURIComponent(message)}`}
                   aria-label={`Pesan ${name} via WhatsApp`}
                   className="mt-auto pt-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
                 >
