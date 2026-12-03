@@ -17,7 +17,7 @@ const socialIcons = [
   },
 ];
 
-export default function ContactBar({ whatsapp, phone }: { whatsapp: string; phone: string }) {
+export default function ContactBar({ whatsapp, whatsappPhone, phone }: { whatsapp: string; whatsappPhone: string; phone: string }) {
   const phoneLink = `tel:${phone.replace(/[^+\d]/g, "")}`;
 
   return (
@@ -42,7 +42,7 @@ export default function ContactBar({ whatsapp, phone }: { whatsapp: string; phon
           <strong>CW Transport</strong> · Rental Mobil &amp; Wisata Jogja
         </span>
         <a href={whatsapp} className="hidden text-sm whitespace-nowrap hover:underline md:block">
-          WhatsApp&nbsp; {phone}
+          WhatsApp&nbsp; {whatsappPhone}
         </a>
       </div>
     </div>

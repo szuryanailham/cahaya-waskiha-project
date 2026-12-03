@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 
 const slides = [
   {
-    src: "/hero-image.png",
+    src: "/rental-mobil-cahaya-waskitha-jogja.png",
     alt: "Rental mobil Jogja nyaman dan terpercaya di Cahaya Waskitha Jogja",
   },
   {
-    src: "/hero-image-2.png",
+    src: "/transportasi-cahaya-waskitha-jogja.png",
     alt: "Solusi transportasi praktis di Jogja. Jelajahi Jogja lebih mudah.",
   },
 ];

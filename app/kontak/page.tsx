@@ -3,9 +3,13 @@ import type { Metadata } from "next";
 import { mapsUrl, phone, whatsapp } from "../contact";
 import Navbar from "../navbar";
 
+import { canonicalAlternates } from "../seo";
+
 export const metadata: Metadata = {
-  title: "Kontak Kami | CW Transport",
-  description: "Hubungi CW Transport untuk pemesanan rental mobil dan paket wisata Jogja. Lihat lokasi kami di Google Maps.",
+  alternates: canonicalAlternates("/kontak"),
+  title: "Kontak Cahaya Waskitha Jogja | Pesan via WhatsApp",
+  description:
+    "Hubungi Cahaya Waskitha Jogja untuk menanyakan ketersediaan armada, tarif rental mobil dengan sopir, atau pilihan paket wisata Jogja.",
 };
 
 // Pin dari tautan Google Maps CW Transport.
@@ -31,7 +35,7 @@ export default function ContactPage() {
                 Kontak Kami
               </p>
               <h1 id="contact-heading" className="mt-4 text-3xl/tight font-bold sm:text-4xl/tight lg:text-5xl/tight">
-                Hubungi CW Transport Jogja
+                Kontak Cahaya Waskitha Jogja
               </h1>
             </div>
             <p className="border-l-2 border-amber-300 pl-4 text-base/relaxed text-ocean-line sm:pl-5">
@@ -63,7 +67,7 @@ export default function ContactPage() {
                 ))}
               </dl>
               <a href={whatsapp} className="mt-7 flex min-h-12 items-center justify-center rounded-xl bg-amber-300 px-5 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200">
-                Hubungi Sekarang via WhatsApp
+                Chat via WhatsApp
               </a>
             </div>
 

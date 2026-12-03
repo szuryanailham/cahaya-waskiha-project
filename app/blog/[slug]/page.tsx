@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
 import Markdown from "react-markdown";
 import { formatPostDate, getPosts } from "../posts";
+import { canonicalAlternates } from "../../seo";
 
 type ArticleProps = { params: Promise<{ slug: string }> };
 
@@ -22,7 +23,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
   const { slug } = await params;
   const { title, description } = await findPost(slug);
-  return { title: `${title} | CW Transport`, description };
+  return {
+    title: `${title} | CW Transport`,
+    description,
+    alternates: canonicalAlternates(`/blog/${slug}`),
+  };
 }
 
 export default function ArticlePage({ params }: ArticleProps) {

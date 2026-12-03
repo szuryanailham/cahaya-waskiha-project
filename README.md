@@ -29,6 +29,16 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## SEO dan indeks Google
+
+Domain default untuk URL canonical serta sitemap adalah
+`https://www.cahayawaskithajogja.com`. Jika domain utama berubah, atur
+`SITE_URL` pada environment produksi sebelum build.
+
+Setelah deploy, periksa `/robots.txt` dan `/sitemap.xml` pada domain tersebut.
+Sitemap memuat halaman publik dan artikel blog. Kirim `sitemap.xml` melalui
+menu Sitemaps di Google Search Console setelah memverifikasi properti situs.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.

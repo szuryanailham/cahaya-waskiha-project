@@ -4,9 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPostDate, getPosts } from "./posts";
 
+import { canonicalAlternates } from "../seo";
+
 export const metadata: Metadata = {
-  title: "Blog Wisata Jogja | CW Transport",
-  description: "Tips memilih armada, merencanakan liburan, dan menjelajahi destinasi wisata di Jogja bersama CW Transport.",
+  alternates: canonicalAlternates("/blog"),
+  title: "Panduan Wisata Jogja | Cahaya Waskitha Jogja",
+  description:
+    "Baca panduan Cahaya Waskitha Jogja untuk merencanakan wisata di Jogja, memilih armada, dan menyusun rute perjalanan.",
 };
 
 export default async function BlogPage() {
@@ -24,7 +28,7 @@ export default async function BlogPage() {
                 Blog CW Transport
               </p>
               <h1 id="blog-heading" className="mt-4 text-3xl/tight font-bold sm:text-4xl/tight lg:text-5xl/tight">
-                Wisata Jogja dan Tips Perjalanan
+                Panduan Wisata Jogja
               </h1>
             </div>
             <p className="border-l-2 border-amber-300 pl-4 text-base/relaxed text-ocean-line sm:pl-5">

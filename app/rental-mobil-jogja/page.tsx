@@ -4,12 +4,20 @@ import { whatsapp } from "../contact";
 import Navbar from "../navbar";
 import UnitsSection from "../units-section";
 
+import { canonicalAlternates } from "../seo";
+
 export const metadata: Metadata = {
-  title: "Rental Mobil Jogja | CW Transport",
-  description: "Lihat pilihan mobil, Hiace, dan bus CW Transport untuk perjalanan di Jogja. Paket 12 jam dalam kota termasuk sopir dan BBM.",
+  alternates: canonicalAlternates("/rental-mobil-jogja"),
+  title: "Rental Mobil Jogja dengan Sopir | Cahaya Waskitha Jogja",
+  description:
+    "Sewa mobil di Jogja untuk 12 jam termasuk sopir dan BBM. Lihat pilihan armada dan tarif Cahaya Waskitha Jogja, lalu cek ketersediaan via WhatsApp.",
 };
 
 export default function RentalMobilJogja() {
+  const availabilityMessage = encodeURIComponent(
+    "Halo Cahaya Waskitha Jogja, saya ingin cek ketersediaan rental mobil dengan sopir.",
+  );
+
   return (
     <>
       <Navbar activePage="rental" />
@@ -29,16 +37,24 @@ export default function RentalMobilJogja() {
                 CW Transport
               </p>
               <h1 id="rental-heading" className="mt-4 max-w-xl text-3xl/tight font-bold sm:text-4xl/tight lg:text-5xl/tight">
-                Rental Mobil Jogja untuk Perjalanan Nyaman dan Praktis
+                Rental Mobil Jogja dengan Sopir
               </h1>
             </div>
             <div className="border-l-2 border-amber-300 pl-4 sm:pl-5">
               <p className="max-w-lg text-base/relaxed text-ocean-line">
-                Pilih mobil, Hiace, atau bus untuk liburan keluarga, perjalanan kantor, dan wisata rombongan di Jogja.
+                Sewa mobil di Jogja dengan sopir dan BBM untuk 12 jam dalam kota. Pilih mobil, Hiace, atau bus sesuai kebutuhan perjalanan Anda.
               </p>
-              <a href="#unit-armada" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-4 text-sm font-bold text-ocean-ink hover:bg-amber-200">
-                Lihat Armada <span aria-hidden="true">↓</span>
-              </a>
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <a
+                  href={`${whatsapp}?text=${availabilityMessage}`}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-300 px-4 py-2 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Cek Ketersediaan via WhatsApp
+                </a>
+                <a href="#unit-armada" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline">
+                  Lihat Armada <span aria-hidden="true">↓</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
