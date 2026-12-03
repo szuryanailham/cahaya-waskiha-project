@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { whatsappAvailabilityLink } from "./contact";
 
 const tours = [
   {
@@ -77,8 +78,6 @@ export default function ToursSection({ whatsapp }: { whatsapp: string }) {
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {tours.map(({ name, image, price, destinations, description }) => {
-            const message = encodeURIComponent(`Halo CW Transport, saya ingin menanyakan paket wisata ${name}.`);
-
             return (
               <li key={name} className="flex flex-col overflow-hidden rounded-2xl border border-ocean-line bg-white shadow-sm shadow-ocean-ink/10">
                 <div className="relative aspect-[4/3] bg-ocean-line">
@@ -117,7 +116,7 @@ export default function ToursSection({ whatsapp }: { whatsapp: string }) {
                       {price && " / mobil"}
                     </p>
                     <a
-                      href={`${whatsapp}?text=${message}`}
+                      href={whatsappAvailabilityLink(whatsapp, `paket wisata ${name}`)}
                       aria-label={`Tanya paket ${name} via WhatsApp`}
                       className="mt-3 flex min-h-11 items-center justify-center rounded-xl bg-ocean px-3 text-center text-sm font-semibold text-white hover:bg-ocean-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
                     >
