@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ContactBar from "./contact-bar";
 import { phone, whatsapp, whatsappPhone } from "./contact";
+import MobileNavbar from "./mobile-navbar";
 
 const menuLink = "hover:text-ocean aria-[current=page]:text-ocean desktop-nav:grid desktop-nav:min-h-[82px] desktop-nav:items-center desktop-nav:aria-[current=page]:inset-shadow-[0_-3px_var(--color-ocean)]";
 
@@ -68,24 +69,11 @@ export default function Navbar({ activePage }: { activePage: ActivePage }) {
         <div className="flex items-center gap-[clamp(16px,1.75vw,28px)] text-[15px] font-semibold whitespace-nowrap"><RightMenu activePage={activePage} /></div>
         <BookingLink />
       </nav>
-      <nav className="relative desktop-nav:hidden" aria-label="Navigasi utama">
-        <Link className="absolute top-0 left-4 flex h-[60px] items-center" href="/" aria-label="CW Transport, Home">
-          <Image src="/logo.png" alt="CW Transport" width={84} height={39} />
-        </Link>
-        <details>
-          <summary
-            aria-label="Menu navigasi"
-            className="mr-4 ml-auto grid h-[60px] w-12 cursor-pointer list-none place-items-center text-ocean [&::-webkit-details-marker]:hidden"
-          >
-            <span className="h-0.5 w-6 bg-current shadow-[0_-7px_currentColor,0_7px_currentColor]" aria-hidden="true" />
-          </summary>
-          <div className="grid gap-1 border-t border-ocean-line px-5 pt-3 pb-5 font-semibold [&>:not(:last-child)]:py-2.5">
-            <LeftMenu activePage={activePage} />
-            <RightMenu activePage={activePage} />
-            <BookingLink />
-          </div>
-        </details>
-      </nav>
+      <MobileNavbar>
+        <LeftMenu activePage={activePage} />
+        <RightMenu activePage={activePage} />
+        <BookingLink />
+      </MobileNavbar>
     </header>
   );
 }
