@@ -29,7 +29,7 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## SEO dan indeks Google
+## Indeks pencarian Google, ChatGPT, dan Claude
 
 Domain default untuk URL canonical serta sitemap adalah
 `https://www.cahayawaskithajogja.com`. Jika domain utama berubah, atur
@@ -38,6 +38,17 @@ Domain default untuk URL canonical serta sitemap adalah
 Setelah deploy, periksa `/robots.txt` dan `/sitemap.xml` pada domain tersebut.
 Sitemap memuat halaman publik dan artikel blog. Kirim `sitemap.xml` melalui
 menu Sitemaps di Google Search Console setelah memverifikasi properti situs.
+Gunakan Inspeksi URL untuk menguji halaman `/rental-mobil-jogja` dan meminta
+pengindeksan. Periksa juga pengaturan Search generative AI untuk AI Overviews
+dan AI Mode di Google Search Console.
+
+`robots.txt` mengizinkan `OAI-SearchBot` untuk ChatGPT Search,
+`Claude-SearchBot` dan `Claude-User` untuk Claude, serta `Googlebot` untuk
+Google Search. `Google-Extended` diizinkan untuk penggunaan konten pada
+produk AI Google yang tercakup, termasuk grounding Gemini dan pelatihan model.
+Periksa juga apakah hosting atau CDN mengembalikan HTTP 200 untuk halaman
+publik tanpa login atau tantangan bot. Akses perayapan dan pengiriman sitemap
+membantu penemuan halaman. Pengindeksan dan pengutipan ditentukan oleh masing-masing layanan.
 
 ## Deploy on Vercel
 

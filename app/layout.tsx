@@ -8,12 +8,16 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const inquiryMessage = encodeURIComponent(
+    "Halo Cahaya Waskitha Jogja, saya ingin menanyakan tentang rental mobil dan paket wisata. Apakah bisa dibantu?",
+  );
+
   return (
     <html lang="id" className="h-full antialiased">
       <body id="atas" className="min-h-full flex flex-col">
         {children}
         <a
-          href={whatsapp}
+          href={`${whatsapp}?text=${inquiryMessage}`}
           aria-label="Chat via WhatsApp"
           className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex size-14 items-center justify-center rounded-full border-2 border-white bg-green-700 text-white shadow-lg hover:bg-green-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800 motion-safe:animate-whatsapp-float motion-safe:hover:animate-none motion-safe:focus-visible:animate-none"
         >
