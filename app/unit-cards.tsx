@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 const units = [
-  { image: "/units/unit-1.png", name: "Grand Avanza / Xenia", price: "Rp 550.000" },
-  { image: "/units/unit-2.png", name: "Avanza / Xenia FWD", price: "Rp 600.000" },
-  { image: "/units/unit-3.png", name: "Innova Reborn", price: "Rp 850.000" },
-  { image: "/units/unit-4.png", name: "Innova Zenix", price: "Rp 1.200.000" },
-  { image: "/units/unit-5.png", name: "Hiace Commuter", price: "Rp 1.200.000" },
-  { image: "/units/unit-6.png", name: "Hiace Premio", price: "Rp 1.400.000" },
-  { image: "/units/unit-7.png", name: "Medium Bus", price: "Rp 1.800.000" },
-  { image: "/units/unit-8.png", name: "Big Bus", price: "Rp 3.000.000" },
+  { image: "/units/unit-1.png", name: "Grand Avanza / Xenia", price: "Rp 550.000", passengers: 6, luggage: "1 koper 7 kg" },
+  { image: "/units/unit-2.png", name: "Avanza / Xenia FWD", price: "Rp 600.000", passengers: 6, luggage: "1 koper 7 kg" },
+  { image: "/units/unit-3.png", name: "Innova Reborn", price: "Rp 850.000", passengers: 6, luggage: "1 koper 7 kg" },
+  { image: "/units/unit-4.png", name: "Innova Zenix", price: "Rp 1.200.000", passengers: 6, luggage: "1 koper 7 kg" },
+  { image: "/units/unit-5.png", name: "Hiace Commuter", price: "Rp 1.200.000", passengers: 14, luggage: "Konfirmasi bagasi" },
+  { image: "/units/unit-6.png", name: "Hiace Premio", price: "Rp 1.400.000", passengers: 14, luggage: "Konfirmasi bagasi" },
+  { image: "/units/unit-7.png", name: "Medium Bus", price: "Rp 1.800.000", passengers: 30, luggage: "30 koper, 30 kg/koper" },
+  { image: "/units/unit-8.png", name: "Big Bus", price: "Rp 3.000.000", passengers: 50, luggage: "50 koper, 30 kg/koper" },
 ];
 
 export default function UnitCards({ whatsapp }: { whatsapp: string }) {
@@ -22,7 +22,7 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
     <>
       <ul className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {units.map((unit) => {
-          const { image, name, price } = unit;
+          const { image, name, price, passengers, luggage } = unit;
           const message = `Halo CW Transport, saya ingin menanyakan ketersediaan dan harga sewa ${name} untuk perjalanan di Jogja. Bisa dibantu?`;
 
           return (
@@ -57,6 +57,22 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
                 <p className="mt-1 text-sm text-slate-700">
                   <span className="font-semibold text-ocean">{price}</span> / 12 jam
                 </p>
+                <ul className="mt-3 space-y-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-ocean-ink">
+                  <li className="flex items-center gap-2">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="size-5 shrink-0 text-ocean">
+                      <circle cx="9" cy="7" r="3" />
+                      <path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 4v2" />
+                    </svg>
+                    Maks. {passengers} penumpang
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" className="size-5 shrink-0 text-ocean">
+                      <rect x="4" y="7" width="16" height="13" rx="3" />
+                      <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M8 11v5m8-5v5" />
+                    </svg>
+                    {luggage}
+                  </li>
+                </ul>
                 <a
                   href={`${whatsapp}?text=${encodeURIComponent(message)}`}
                   aria-label={`Pesan ${name} via WhatsApp`}

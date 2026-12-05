@@ -37,3 +37,16 @@ body {
 body:has(> main[data-not-found]) > header {
   display: none;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rental-faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    interpolate-size: allow-keywords;
+    transition: block-size 250ms ease, content-visibility 250ms allow-discrete;
+  }
+
+  .rental-faq-item[open]::details-content {
+    block-size: auto;
+  }
+}

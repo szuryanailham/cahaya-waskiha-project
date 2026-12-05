@@ -5,6 +5,7 @@ import AboutSection from "./about-section";
 import AdvantagesSection from "./advantages-section";
 import HeroSlider from "./hero-slider";
 import ToursSection from "./tours-section";
+import RentalFaq from "./rental-faq";
 import UnitsSection from "./units-section";
 import { whatsapp } from "./contact";
 import Navbar from "./navbar";
@@ -40,6 +41,7 @@ export default function Home() {
         <AboutSection whatsapp={whatsapp} />
         <AdvantagesSection />
         <UnitsSection whatsapp={whatsapp} />
+        <RentalFaq />
         <ToursSection whatsapp={whatsapp} />
       </main>
       <SiteFooter />

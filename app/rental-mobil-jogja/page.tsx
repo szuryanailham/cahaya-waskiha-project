@@ -2,6 +2,7 @@ import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
 import { whatsapp } from "../contact";
 import Navbar from "../navbar";
+import RentalFaq from "../rental-faq";
 import UnitsSection from "../units-section";
 
 import { canonicalAlternates } from "../seo";
@@ -17,10 +18,6 @@ export default function RentalMobilJogja() {
   const availabilityMessage = encodeURIComponent(
     "Halo Cahaya Waskitha Jogja, saya ingin cek ketersediaan rental mobil dengan sopir.",
   );
-  const pickupMessage = encodeURIComponent(
-    "Halo Cahaya Waskitha Jogja, apakah tersedia penjemputan di Stasiun Tugu Yogyakarta?",
-  );
-
   return (
     <>
       <Navbar activePage="rental" />
@@ -62,46 +59,7 @@ export default function RentalMobilJogja() {
           </div>
         </section>
         <UnitsSection whatsapp={whatsapp} catalog />
-        <section aria-labelledby="rental-faq" className="bg-linear-to-b from-slate-50 to-white px-5 py-12 text-ocean-ink sm:px-8 lg:py-20">
-          <div className="mx-auto max-w-[1200px]">
-            <h2 id="rental-faq" className="max-w-xl text-3xl/tight font-bold tracking-tight sm:text-4xl/tight">
-              Pertanyaan tentang sewa mobil di Jogja
-            </h2>
-            <div className="mt-7 grid gap-5 md:grid-cols-2">
-              <article className="rounded-3xl border border-ocean-line bg-white p-6 shadow-sm shadow-ocean-ink/5 sm:p-8">
-                <span className="grid size-12 place-items-center rounded-xl bg-amber-100 text-ocean-ink">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-6">
-                    <path d="m5 10 1.5-4.5h11L19 10M5 16v2m14-2v2M7 13h.01M17 13h.01" />
-                    <rect x="4" y="10" width="16" height="6" rx="2" />
-                  </svg>
-                </span>
-                <h3 className="mt-5 text-xl/tight font-bold">Apakah harga sewa sudah termasuk sopir dan BBM?</h3>
-                <p className="mt-3 leading-relaxed text-slate-700">
-                  Ya. Tarif paket sewa mobil <strong>12 jam</strong> untuk perjalanan dalam kota Jogja sudah termasuk <strong>mobil, sopir, dan BBM</strong>.
-                </p>
-              </article>
-              <article className="rounded-3xl bg-ocean-ink p-6 text-white shadow-sm shadow-ocean-ink/15 sm:p-8">
-                <span className="grid size-12 place-items-center rounded-xl bg-white/10 text-amber-300">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-6">
-                    <rect x="5" y="3" width="14" height="15" rx="3" />
-                    <path d="M5 10h14M12 3v7m-4 8-2 3m10-3 2 3M9 14h.01M15 14h.01" />
-                  </svg>
-                </span>
-                <h3 className="mt-5 text-xl/tight font-bold">Bisa dijemput di Stasiun Tugu Yogyakarta?</h3>
-                <p className="mt-3 leading-relaxed text-ocean-line">
-                  Untuk mengecek ketersediaan penjemputan di Stasiun Tugu, sertakan tanggal dan perkiraan jam tiba kereta saat menghubungi kami.
-                </p>
-                <a href={`${whatsapp}?text=${pickupMessage}`} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-amber-300 px-4 py-2 text-sm font-bold text-ocean-ink hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5">
-                    <path d="M20 11a7 7 0 0 1-7 7H8l-4 3v-6a7 7 0 0 1-1-4 7 7 0 0 1 7-7h3a7 7 0 0 1 7 7Z" />
-                    <path d="M8 11h7" />
-                  </svg>
-                  Konfirmasi via WhatsApp
-                </a>
-              </article>
-            </div>
-          </div>
-        </section>
+        <RentalFaq />
       </main>
       <SiteFooter />
     </>

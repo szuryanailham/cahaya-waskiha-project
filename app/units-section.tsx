@@ -19,8 +19,14 @@ export default function UnitsSection({ whatsapp, catalog = false }: { whatsapp: 
             {catalog ? "Pilihan Armada" : <>Pilihan Armada<br />Rental Mobil Jogja</>}
           </h2>
           <p className={`mt-3 text-base/relaxed ${catalog ? "text-slate-700" : "text-ocean-line"}`}>
-            Paket 12 jam dalam kota Jogja sudah termasuk mobil, BBM, dan sopir.
+            Paket 12 jam di wilayah DIY sudah termasuk mobil, BBM, dan sopir.
           </p>
+          <p className={`mt-2 text-sm ${catalog ? "text-slate-700" : "text-ocean-line"}`}>
+            Kapasitas penumpang di luar sopir. Kapasitas koper berlaku saat semua kursi penumpang terisi.
+          </p>
+          <a href="#ketentuan-sewa" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+            Lihat ketentuan sewa
+          </a>
         </div>
 
         <UnitCards whatsapp={whatsapp} />
