@@ -26,7 +26,7 @@ function LeftMenu({ activePage }: { activePage: ActivePage }) {
         Rental Mobil Jogja
       </Link>
       <Link
-        href={activePage === "home" ? "/#paket-wisata" : "/paket-wisata-jogja"}
+        href="/paket-wisata-jogja"
         aria-current={activePage === "tours" ? "page" : undefined}
         className={menuLink}
       >

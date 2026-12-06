@@ -11,6 +11,7 @@
   --color-ocean-ink: #163447;
   --color-ocean-line: #dbe7ee;
   --animate-whatsapp-float: whatsapp-float 3.6s ease-in-out infinite;
+  --animate-tour-panel: tour-panel 220ms ease-out;
 
   @keyframes whatsapp-float {
     0%, 100% {
@@ -19,6 +20,13 @@
 
     50% {
       transform: translateY(-6px);
+    }
+  }
+
+  @keyframes tour-panel {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
     }
   }
 }

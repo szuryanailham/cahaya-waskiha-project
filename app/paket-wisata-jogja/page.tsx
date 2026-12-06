@@ -4,6 +4,7 @@ import { whatsapp, whatsappInquiry } from "../contact";
 import Navbar from "../navbar";
 import SiteFooter from "../site-footer";
 import ToursSection from "../tours-section";
+import TourTabs from "./tour-tabs";
 
 import { canonicalAlternates } from "../seo";
 
@@ -46,7 +47,13 @@ export default function PaketWisataJogja() {
             </div>
           </div>
         </section>
-        <ToursSection whatsapp={whatsapp} />
+        <TourTabs>
+          <ToursSection
+            whatsapp={whatsapp}
+            heading="Paket Wisata Keluarga Jogja"
+            description="Jelajahi Jogja lebih praktis dengan mobil bersama keluarga, rekan kantor, atau rombongan kecil lainnya. Pilih paket wisata yang sesuai dengan rencana perjalanan Anda."
+          />
+        </TourTabs>
       </main>
       <SiteFooter service="tours" />
     </>

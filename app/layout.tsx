@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Suspense } from "react";
 import FloatingWhatsApp from "./floating-whatsapp";
 import "./globals.css";
@@ -16,6 +17,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <FloatingWhatsApp />
         </Suspense>
+        <Script
+          src="https://analytics.ahrefs.com/analytics.js"
+          data-key="73iLZzefQlA04kjUkd8cJw"
+          strategy="afterInteractive"
+          async
+        />
       </body>
     </html>
   );
