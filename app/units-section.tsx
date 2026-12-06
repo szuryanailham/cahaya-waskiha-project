@@ -54,11 +54,9 @@ export default function UnitsSection({ whatsapp, catalog = false }: { whatsapp: 
                 {unitsByCapacity.map(({ id, name, passengers, price }) => (
                   <tr key={id} className="even:bg-slate-50">
                     <th scope="row" className="px-2 py-3 font-semibold sm:px-4">
-                      {catalog ? name : (
-                        <a href={`#${id}`} className="text-ocean underline underline-offset-2 hover:text-ocean-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean">
-                          {name}
-                        </a>
-                      )}
+                      <a href={`#${id}`} className="text-ocean underline underline-offset-2 hover:text-ocean-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean">
+                        {name}
+                      </a>
                     </th>
                     <td className="px-2 py-3 text-slate-700 sm:px-4">{passengers} penumpang</td>
                     <td className="px-2 py-3 text-right font-semibold tabular-nums text-ocean sm:px-4">{price}</td>
