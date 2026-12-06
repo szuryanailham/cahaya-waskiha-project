@@ -31,6 +31,6 @@ Bagikan alamat jemput dan jam kembali, termasuk batas waktu yang tidak bisa dige
 3. Daftar tempat yang ingin dikunjungi dan jam yang perlu ditepati.
 4. Pertanyaan tentang sopir, BBM, parkir, tol, biaya lembur, dan perubahan rute.
 
-Untuk perjalanan dalam kota, katalog CW Transport menampilkan paket 12 jam yang mencakup mobil, BBM, dan sopir. Konfirmasi biaya lain sesuai rute saat meminta penawaran.
+Untuk perjalanan di wilayah DIY, katalog CW Transport menampilkan paket 12 jam yang mencakup mobil, BBM, dan sopir. Konfirmasi biaya lain sesuai rute saat meminta penawaran.
 
 [Lihat pilihan armada CW Transport](/rental-mobil-jogja) atau [hubungi tim kami](/kontak) untuk mendiskusikan jadwal.

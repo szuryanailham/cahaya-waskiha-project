@@ -1,11 +1,11 @@
 const questions = [
   {
-    question: "Wilayah mana saja yang termasuk tarif dalam kota?",
+    question: "Wilayah mana saja yang tercakup dalam tarif paket 12 jam di DIY?",
     answer:
-      "Tarif dalam kota berlaku di seluruh Daerah Istimewa Yogyakarta (DIY), meliputi Kota Yogyakarta, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Perjalanan ke pantai di Gunungkidul dikenakan tambahan Rp 50.000.",
+      "Tarif paket 12 jam berlaku di seluruh Daerah Istimewa Yogyakarta (DIY), meliputi Kota Yogyakarta, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Perjalanan ke pantai di Gunungkidul dikenakan tambahan Rp 50.000.",
   },
   {
-    question: "Bagaimana tarif sewa untuk perjalanan luar kota?",
+    question: "Bagaimana tarif sewa untuk perjalanan di luar DIY?",
     answer: "Tarif perjalanan di luar DIY disesuaikan dengan kota tujuan dan jenis armada yang digunakan.",
   },
   {

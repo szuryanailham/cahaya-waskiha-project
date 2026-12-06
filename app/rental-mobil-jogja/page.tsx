@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: canonicalAlternates("/rental-mobil-jogja"),
   title: "Rental Mobil Jogja dengan Sopir | Cahaya Waskitha Jogja",
   description:
-    "Sewa mobil di Jogja untuk 12 jam termasuk sopir dan BBM. Lihat pilihan armada dan tarif Cahaya Waskitha Jogja, lalu cek ketersediaan via WhatsApp.",
+    "Sewa mobil di Jogja dengan sopir dan BBM untuk paket 12 jam di wilayah DIY. Lihat pilihan armada dan tarif Cahaya Waskitha Jogja, lalu cek ketersediaan via WhatsApp.",
 };
 
 export default function RentalMobilJogja() {
@@ -42,7 +42,7 @@ export default function RentalMobilJogja() {
             </div>
             <div className="border-l-2 border-amber-300 pl-4 sm:pl-5">
               <p className="max-w-lg text-base/relaxed text-ocean-line">
-                Sewa mobil di Jogja dengan sopir dan BBM untuk 12 jam dalam kota. Pilih mobil, Hiace, atau bus sesuai kebutuhan perjalanan Anda.
+                Paket sewa mobil 12 jam di Daerah Istimewa Yogyakarta (DIY) sudah termasuk sopir dan BBM. Pilih mobil, Hiace, atau bus sesuai kebutuhan perjalanan Anda.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a
