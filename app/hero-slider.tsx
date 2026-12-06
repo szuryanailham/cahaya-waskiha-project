@@ -55,8 +55,8 @@ export default function HeroSlider({ whatsapp }: { whatsapp: string }) {
               <Image
                 src={slide.src}
                 alt={slide.alt}
-                width={2698}
-                height={1200}
+                width={2048}
+                height={911}
                 sizes="100vw"
                 loading="eager"
                 fetchPriority={index === 0 ? "high" : undefined}

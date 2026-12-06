@@ -76,7 +76,7 @@ function DestinationSlider({ active }: { active: boolean }) {
       <div className="relative isolate flex min-h-64 items-end overflow-hidden bg-ocean-ink sm:aspect-[5/2] md:min-h-80">
         <Image
           src={`/wisata/${encodeURIComponent(slide.image)}`}
-          alt={`Destinasi paket ${slide.name}`}
+          alt={slide.imageAlt ?? `Destinasi paket ${slide.name}`}
           fill
           sizes="(min-width: 1264px) 1200px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
           className="-z-10 object-cover"

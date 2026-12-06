@@ -36,7 +36,7 @@ export default function ToursSection({
         </div>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {tours.map(({ name, image, price, destinations, description }) => {
+          {tours.map(({ name, image, imageAlt, price, destinations, description }) => {
             const message = encodeURIComponent(`Halo CW Transport, saya ingin menanyakan paket wisata ${name}.`);
 
             return (
@@ -44,7 +44,7 @@ export default function ToursSection({
                 <div className="relative aspect-[4/3] bg-ocean-line">
                   <Image
                     src={`/wisata/${encodeURIComponent(image)}`}
-                    alt=""
+                    alt={imageAlt ?? ""}
                     fill
                     sizes="(min-width: 1280px) 285px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover"

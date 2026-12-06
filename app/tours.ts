@@ -8,6 +8,7 @@ export const tours = [
   {
     name: "Merapi Adventure",
     image: "2-merapi-adventure.png",
+    imageAlt: "Jip wisata dengan latar Gunung Merapi",
     price: "Rp 550.000",
     destinations: ["Lava Tour Merapi", "Candi Prambanan", "HeHa Sky View", "PICTNIQ Land", "Pusat Oleh-Oleh"],
   },
@@ -38,6 +39,7 @@ export const tours = [
   {
     name: "Pantai Timang",
     image: "7-pantai-timpang.png",
+    imageAlt: "Gondola kuning di tebing Pantai Timang, Gunungkidul",
     price: "Rp 600.000",
     destinations: ["Pantai Timang", "On The Rock", "Pantai Drini", "Pantai Mesra", "Pusat Oleh-Oleh"],
   },
