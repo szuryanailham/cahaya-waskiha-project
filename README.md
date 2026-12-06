@@ -29,6 +29,13 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Favicon
+
+Favicon default menggunakan `public/icon.png`. Untuk menggantinya, set
+`SITE_FAVICON_URL` di `.env.local` atau environment produksi sebelum build.
+Gunakan path dari root seperti `/favicon-baru.png` untuk file di `public/`,
+atau URL HTTPS lengkap.
+
 ## Indeks pencarian Google, ChatGPT, dan Claude
 
 Domain default untuk URL canonical serta sitemap adalah

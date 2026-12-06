@@ -7,6 +7,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "CW Transport",
   description: "Rental mobil dan wisata di Jogja",
+  icons: {
+    icon: process.env.SITE_FAVICON_URL?.trim() || "/icon.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
