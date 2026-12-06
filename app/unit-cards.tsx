@@ -1,22 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { units } from "./units";
+import WhatsAppIcon from "./whatsapp-icon";
 
 export default function UnitCards({ whatsapp }: { whatsapp: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selectedUnit, setSelectedUnit] = useState<(typeof units)[number] | null>(null);
+  const [expandedRates, setExpandedRates] = useState<string[]>([]);
+  const rateId = useId();
 
   return (
     <>
       <ul className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-        {units.map((unit) => {
-          const { image, name, price, passengers, luggage } = unit;
+        {units.map((unit, index) => {
+          const { id, image, name, price, passengers, luggage } = unit;
           const message = `Halo CW Transport, saya ingin menanyakan ketersediaan dan harga sewa ${name} untuk perjalanan di Jogja. Bisa dibantu?`;
+          const rateExpanded = expandedRates.includes(image);
+          const ratePanelId = `${rateId}-rate-${index}`;
 
           return (
-            <li key={image} className="flex flex-col overflow-hidden rounded-2xl border border-ocean-line bg-white shadow-sm shadow-ocean-ink/10">
+            <li id={id} key={id} tabIndex={-1} className="flex scroll-mt-6 flex-col overflow-hidden rounded-2xl border border-ocean-line bg-white shadow-sm shadow-ocean-ink/10">
               <button
                 type="button"
                 aria-label={`Perbesar brosur ${name}`}
@@ -63,13 +68,43 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
                     {luggage}
                   </li>
                 </ul>
+                <div data-unit-rate className="mt-3 rounded-xl border border-ocean-line">
+                  <button
+                    type="button"
+                    aria-expanded={rateExpanded}
+                    aria-controls={ratePanelId}
+                    onClick={() => setExpandedRates((current) =>
+                      current.includes(image) ? current.filter((item) => item !== image) : [...current, image],
+                    )}
+                    className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold text-ocean focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+                  >
+                    Detail tarif
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 group-aria-expanded:rotate-180 motion-safe:transition-transform motion-safe:duration-250">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <div
+                    id={ratePanelId}
+                    inert={!rateExpanded}
+                    className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-250 motion-safe:ease-in-out ${rateExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <p className="px-3 pb-3 text-sm/relaxed text-slate-700">
+                        Sewa mobil dengan sopir di Jogja mulai dari {price} per kendaraan untuk 12 jam dengan {name}. Tarif mencakup mobil, sopir, dan BBM untuk perjalanan di wilayah DIY. Lihat kapasitas armada dan{" "}
+                        <a href="#ketentuan-sewa" className="font-semibold text-ocean underline underline-offset-2">ketentuan biaya tambahan</a>{" "}
+                        sebelum memesan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
                 <a
                   href={`${whatsapp}?text=${encodeURIComponent(message)}`}
-                  aria-label={`Pesan ${name} via WhatsApp`}
+                  aria-label={`Cek Ketersediaan via WhatsApp untuk ${name}`}
                   className="mt-auto pt-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
                 >
-                  <span className="flex min-h-11 items-center justify-center rounded-xl bg-ocean px-3 text-center text-sm font-semibold text-white hover:bg-ocean-ink">
-                    Pesan via WhatsApp
+                  <span className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-ocean px-3 py-2 text-center text-sm font-semibold text-white hover:bg-ocean-ink">
+                    <WhatsAppIcon className="size-5 shrink-0" />
+                    Cek Ketersediaan
                   </span>
                 </a>
               </div>

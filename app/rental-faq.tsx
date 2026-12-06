@@ -1,3 +1,7 @@
+"use client";
+
+import { useId, useState } from "react";
+
 const questions = [
   {
     question: "Wilayah mana saja yang tercakup dalam tarif paket 12 jam di DIY?",
@@ -16,7 +20,7 @@ const questions = [
   {
     question: "Apa saja yang termasuk dalam harga sewa?",
     answer:
-      "Tarif paket 12 jam di DIY mencakup kendaraan, sopir, dan BBM. Biaya parkir, tol, retribusi, konsumsi sopir, dan tip sopir ditanggung penyewa di luar tarif sewa.",
+      "Tarif paket 12 jam di DIY mencakup kendaraan, sopir, dan BBM. Adapun biaya parkir, tol, retribusi, konsumsi sopir, dan tip sopir ditanggung penyewa di luar tarif sewa.",
   },
   {
     question: "Di mana saja saya bisa dijemput?",
@@ -24,6 +28,37 @@ const questions = [
       "Penjemputan tersedia sesuai permintaan tanpa biaya tambahan, termasuk di Bandara YIA, Stasiun Tugu, Stasiun Lempuyangan, hotel, atau homestay.",
   },
 ];
+
+function RentalFaqItem({ question, answer }: (typeof questions)[number]) {
+  const [expanded, setExpanded] = useState(false);
+  const answerId = useId();
+
+  return (
+    <div className="rounded-2xl border border-ocean-line bg-white shadow-sm shadow-ocean-ink/5">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={answerId}
+        onClick={() => setExpanded((current) => !current)}
+        className="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean sm:px-5"
+      >
+        {question}
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-ocean group-aria-expanded:rotate-180 motion-safe:transition-transform motion-safe:duration-250">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </button>
+      <div
+        id={answerId}
+        inert={!expanded}
+        className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-250 motion-safe:ease-in-out ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <p className="px-4 pb-4 text-sm/relaxed text-slate-700 sm:px-5 sm:text-base/relaxed">{answer}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function RentalFaq() {
   return (
@@ -33,16 +68,8 @@ export default function RentalFaq() {
           Tanya Jawab Sewa Mobil
         </h2>
         <div className="space-y-3">
-          {questions.map(({ question, answer }) => (
-            <details key={question} className="rental-faq-item group rounded-2xl border border-ocean-line bg-white shadow-sm shadow-ocean-ink/5">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean sm:px-5 [&::-webkit-details-marker]:hidden">
-                {question}
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-ocean motion-safe:transition-transform group-open:rotate-180">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </summary>
-              <p className="px-4 pb-4 text-sm/relaxed text-slate-700 sm:px-5 sm:text-base/relaxed">{answer}</p>
-            </details>
+          {questions.map((item) => (
+            <RentalFaqItem key={item.question} {...item} />
           ))}
         </div>
       </div>
