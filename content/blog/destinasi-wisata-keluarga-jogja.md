@@ -36,4 +36,4 @@ Pilih satu tempat singgah utama di kawasan Merapi. Jika mempertimbangkan tur jee
 - Periksa jarak dari titik turun ke pintu masuk jika membawa stroller atau ada anggota keluarga dengan kebutuhan mobilitas.
 - Sesuaikan pilihan armada dengan jumlah penumpang dan ruang bagasi yang dibutuhkan.
 
-[Lihat paket wisata Jogja](/#paket-wisata) untuk membandingkan contoh rute, atau [hubungi CW Transport](/kontak) untuk membahas rute keluarga.
+[Lihat paket wisata Jogja](/paket-wisata-jogja) untuk membandingkan contoh rute, atau [hubungi CW Transport](/kontak) untuk membahas rute keluarga.

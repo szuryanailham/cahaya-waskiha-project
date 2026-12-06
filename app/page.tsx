@@ -42,7 +42,7 @@ export default function Home() {
         <AdvantagesSection />
         <UnitsSection whatsapp={whatsapp} />
         <RentalFaq />
-        <ToursSection whatsapp={whatsapp} />
+        <ToursSection whatsapp={whatsapp} showCatalogLink />
       </main>
       <SiteFooter />
     </>

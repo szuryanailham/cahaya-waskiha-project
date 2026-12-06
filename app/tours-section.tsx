@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const tours = [
   {
@@ -62,7 +63,7 @@ const tours = [
   },
 ];
 
-export default function ToursSection({ whatsapp }: { whatsapp: string }) {
+export default function ToursSection({ whatsapp, showCatalogLink = false }: { whatsapp: string; showCatalogLink?: boolean }) {
   return (
     <section id="paket-wisata" aria-labelledby="tours-heading" className="bg-slate-50 px-5 py-12 sm:px-8 lg:py-18">
       <div className="mx-auto max-w-[1200px]">
@@ -70,9 +71,19 @@ export default function ToursSection({ whatsapp }: { whatsapp: string }) {
           <h2 id="tours-heading" className="text-3xl/tight font-bold text-ocean-ink lg:text-4xl/tight">
             Pilihan Paket Wisata Jogja
           </h2>
-          <p className="text-base/relaxed text-slate-700 md:text-right">
-            Jelajahi Jogja dengan mobil dan sopir pribadi. Pilih rute favorit atau susun perjalanan sendiri.
-          </p>
+          <div className="md:text-right">
+            <p className="text-base/relaxed text-slate-700">
+              Jelajahi Jogja dengan mobil dan sopir pribadi. Pilih rute favorit atau susun perjalanan sendiri.
+            </p>
+            {showCatalogLink && (
+              <Link
+                href="/paket-wisata-jogja"
+                className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean underline underline-offset-4 hover:text-ocean-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ocean"
+              >
+                Lihat Semua Paket Wisata <span aria-hidden="true">→</span>
+              </Link>
+            )}
+          </div>
         </div>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
