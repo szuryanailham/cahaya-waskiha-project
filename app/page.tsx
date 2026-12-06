@@ -7,7 +7,7 @@ import HeroSlider from "./hero-slider";
 import ToursSection from "./tours-section";
 import RentalFaq from "./rental-faq";
 import UnitsSection from "./units-section";
-import { whatsapp } from "./contact";
+import { whatsapp, whatsappInquiry } from "./contact";
 import Navbar from "./navbar";
 
 import { canonicalAlternates } from "./seo";
@@ -24,7 +24,7 @@ export default function Home() {
     <>
       <Navbar activePage="home" />
       <main>
-        <HeroSlider whatsapp={whatsapp} />
+        <HeroSlider whatsapp={whatsappInquiry("rental")} />
         <section aria-labelledby="home-heading" className="bg-white px-5 py-8 text-center sm:px-8 lg:py-10">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-4">
             <h1 id="home-heading" className="text-3xl/tight font-bold text-balance text-black sm:text-4xl/tight">
@@ -38,7 +38,7 @@ export default function Home() {
             </Link>
           </div>
         </section>
-        <AboutSection whatsapp={whatsapp} />
+        <AboutSection />
         <AdvantagesSection />
         <UnitsSection whatsapp={whatsapp} />
         <RentalFaq />

@@ -1,6 +1,6 @@
 import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
-import { whatsapp } from "../contact";
+import { whatsapp, whatsappInquiry } from "../contact";
 import Navbar from "../navbar";
 import RentalFaq from "../rental-faq";
 import UnitsSection from "../units-section";
@@ -15,9 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default function RentalMobilJogja() {
-  const availabilityMessage = encodeURIComponent(
-    "Halo Cahaya Waskitha Jogja, saya ingin cek ketersediaan rental mobil dengan sopir.",
-  );
   return (
     <>
       <Navbar activePage="rental" />
@@ -46,7 +43,7 @@ export default function RentalMobilJogja() {
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a
-                  href={`${whatsapp}?text=${availabilityMessage}`}
+                  href={whatsappInquiry("rental")}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-300 px-4 py-2 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Cek Ketersediaan via WhatsApp
@@ -61,7 +58,7 @@ export default function RentalMobilJogja() {
         <UnitsSection whatsapp={whatsapp} catalog />
         <RentalFaq />
       </main>
-      <SiteFooter />
+      <SiteFooter service="rental" />
     </>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { whatsapp } from "../contact";
+import { whatsapp, whatsappInquiry } from "../contact";
 import Navbar from "../navbar";
 import SiteFooter from "../site-footer";
 import ToursSection from "../tours-section";
@@ -15,10 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default function PaketWisataJogja() {
-  const tourMessage = encodeURIComponent(
-    "Halo Cahaya Waskitha Jogja, saya ingin bertanya tentang pilihan rute dan harga paket wisata Jogja.",
-  );
-
   return (
     <>
       <Navbar activePage="tours" />
@@ -35,7 +31,7 @@ export default function PaketWisataJogja() {
               Pilih rute Borobudur, Merapi, city tour, atau pantai. Anda juga bisa menyusun rute sendiri sesuai tujuan dan jadwal perjalanan.
             </p>
             <a
-              href={`${whatsapp}?text=${tourMessage}`}
+              href={whatsappInquiry("tours")}
               className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-300 px-4 py-2 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Tanya Paket Wisata
@@ -52,7 +48,7 @@ export default function PaketWisataJogja() {
         </section>
         <ToursSection whatsapp={whatsapp} />
       </main>
-      <SiteFooter />
+      <SiteFooter service="tours" />
     </>
   );
 }

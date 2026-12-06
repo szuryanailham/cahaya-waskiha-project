@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactBar from "./contact-bar";
-import { phone, whatsapp, whatsappPhone } from "./contact";
+import { phone, whatsappInquiry, whatsappPhone } from "./contact";
 import MobileNavbar from "./mobile-navbar";
 
 const menuLink = "hover:text-ocean aria-[current=page]:text-ocean desktop-nav:grid desktop-nav:min-h-[82px] desktop-nav:items-center desktop-nav:aria-[current=page]:inset-shadow-[0_-3px_var(--color-ocean)]";
@@ -46,11 +46,11 @@ function RightMenu({ activePage }: { activePage: ActivePage }) {
   );
 }
 
-function BookingLink() {
+function BookingLink({ href }: { href: string }) {
   return (
     <a
       className="mt-2 justify-self-start rounded-full border-2 border-ocean px-4 py-2.5 text-sm font-bold whitespace-nowrap text-ocean hover:bg-ocean hover:text-white desktop-nav:absolute desktop-nav:right-8 desktop-nav:mt-0"
-      href={whatsapp}
+      href={href}
     >
       Pesan Sekarang
     </a>
@@ -58,6 +58,7 @@ function BookingLink() {
 }
 
 export default function Navbar({ activePage }: { activePage: ActivePage }) {
+  const whatsapp = whatsappInquiry(activePage);
   return (
     <header className="border-b border-ocean-line bg-white text-ocean-ink">
       <ContactBar whatsapp={whatsapp} whatsappPhone={whatsappPhone} phone={phone} />
@@ -67,12 +68,12 @@ export default function Navbar({ activePage }: { activePage: ActivePage }) {
           <Image src="/logo.png" alt="CW Transport" width={124} height={58} />
         </Link>
         <div className="flex items-center gap-[clamp(16px,1.75vw,28px)] text-[15px] font-semibold whitespace-nowrap"><RightMenu activePage={activePage} /></div>
-        <BookingLink />
+        <BookingLink href={whatsapp} />
       </nav>
       <MobileNavbar>
         <LeftMenu activePage={activePage} />
         <RightMenu activePage={activePage} />
-        <BookingLink />
+        <BookingLink href={whatsapp} />
       </MobileNavbar>
     </header>
   );

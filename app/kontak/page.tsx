@@ -1,6 +1,6 @@
 import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
-import { mapsUrl, phone, whatsapp } from "../contact";
+import { mapsUrl, phone, whatsappInquiry } from "../contact";
 import Navbar from "../navbar";
 
 import { canonicalAlternates } from "../seo";
@@ -17,7 +17,7 @@ const mapEmbedUrl = "https://maps.google.com/maps?q=-7.9072685%2C110.4044815&z=1
 
 const contactLinks = [
   { label: "Telepon", text: phone, href: `tel:${phone.replace(/[^+\d]/g, "")}`, icon: "M4 3h4l2 5-3 2a14 14 0 0 0 7 7l2-3 5 2v4a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1Z" },
-  { label: "WhatsApp", text: "Chat via WhatsApp", href: whatsapp, icon: "M4 16a8 8 0 1 1 4 4l-5 1 1-5Zm5-7h6m-6 4h4" },
+  { label: "WhatsApp", text: "Chat via WhatsApp", href: whatsappInquiry(), icon: "M4 16a8 8 0 1 1 4 4l-5 1 1-5Zm5-7h6m-6 4h4" },
   { label: "Alamat", text: "Lihat lokasi CW Transport di Google Maps", href: mapsUrl, icon: "M20 10c0 6-8 11-8 11s-8-5-8-11a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z" },
 ];
 
@@ -66,7 +66,7 @@ export default function ContactPage() {
                   </div>
                 ))}
               </dl>
-              <a href={whatsapp} className="mt-7 flex min-h-12 items-center justify-center rounded-xl bg-amber-300 px-5 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200">
+              <a href={whatsappInquiry()} className="mt-7 flex min-h-12 items-center justify-center rounded-xl bg-amber-300 px-5 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200">
                 Chat via WhatsApp
               </a>
             </div>

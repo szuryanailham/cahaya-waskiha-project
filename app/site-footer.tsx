@@ -1,11 +1,12 @@
 import { cacheLife } from "next/cache";
 import Image from "next/image";
-import { mapsUrl, phone, whatsapp, whatsappPhone } from "./contact";
+import { mapsUrl, phone, whatsappInquiry, whatsappPhone } from "./contact";
 
-export default async function SiteFooter() {
+export default async function SiteFooter({ service }: { service?: "rental" | "tours" }) {
   "use cache";
   cacheLife("days");
 
+  const whatsapp = whatsappInquiry(service);
   const year = new Intl.DateTimeFormat("id-ID", { year: "numeric", timeZone: "Asia/Jakarta" }).format(new Date());
   const phoneLink = `tel:${phone.replace(/[^+\d]/g, "")}`;
 
