@@ -40,6 +40,8 @@ body:has(> main[data-not-found]) > header {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html:has(#unit-armada:target),
+  html:has(#paket-wisata:target),
   html:has(#unit-armada li[id^="armada-"]:target) {
     scroll-behavior: smooth;
   }
