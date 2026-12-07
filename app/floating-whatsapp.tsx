@@ -6,7 +6,7 @@ import WhatsAppIcon from "./whatsapp-icon";
 
 export default function FloatingWhatsApp() {
   const pathname = usePathname();
-  const service = pathname === "/rental-mobil-jogja" ? "rental" : pathname === "/paket-wisata-jogja" ? "tours" : "general";
+  const service = pathname === "/rental-mobil-jogja" ? "rental" : pathname.startsWith("/paket-wisata-jogja/") ? "tours" : "general";
 
   return (
     <a

@@ -3,12 +3,13 @@ import Link from "next/link";
 import ContactBar from "./contact-bar";
 import { phone, whatsappInquiry, whatsappPhone } from "./contact";
 import MobileNavbar from "./mobile-navbar";
+import TourMenu, { type TourPage } from "./tour-menu";
 
 const menuLink = "hover:text-ocean aria-[current=page]:text-ocean desktop-nav:grid desktop-nav:min-h-[82px] desktop-nav:items-center desktop-nav:aria-[current=page]:inset-shadow-[0_-3px_var(--color-ocean)]";
 
 type ActivePage = "home" | "rental" | "tours" | "contact" | "blog";
 
-function LeftMenu({ activePage }: { activePage: ActivePage }) {
+function LeftMenu({ activePage, tourPage }: { activePage: ActivePage; tourPage?: TourPage }) {
   return (
     <>
       <Link
@@ -25,13 +26,7 @@ function LeftMenu({ activePage }: { activePage: ActivePage }) {
       >
         Rental Mobil Jogja
       </Link>
-      <Link
-        href="/paket-wisata-jogja"
-        aria-current={activePage === "tours" ? "page" : undefined}
-        className={menuLink}
-      >
-        Paket Wisata Jogja
-      </Link>
+      <TourMenu tourPage={tourPage} />
     </>
   );
 }
@@ -57,13 +52,13 @@ function BookingLink({ href }: { href: string }) {
   );
 }
 
-export default function Navbar({ activePage }: { activePage: ActivePage }) {
+export default function Navbar({ activePage, tourPage }: { activePage: ActivePage; tourPage?: TourPage }) {
   const whatsapp = whatsappInquiry(activePage);
   return (
     <header className="border-b border-ocean-line bg-white text-ocean-ink">
       <ContactBar whatsapp={whatsapp} whatsappPhone={whatsappPhone} phone={phone} />
       <nav className="relative mx-auto hidden max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-[clamp(24px,3vw,56px)] px-8 desktop-nav:grid" aria-label="Navigasi utama">
-        <div className="flex items-center justify-end gap-[clamp(16px,1.75vw,28px)] text-[15px] font-semibold whitespace-nowrap"><LeftMenu activePage={activePage} /></div>
+        <div className="flex items-center justify-end gap-[clamp(16px,1.75vw,28px)] text-[15px] font-semibold whitespace-nowrap"><LeftMenu activePage={activePage} tourPage={tourPage} /></div>
         <Link className="block" href="/" aria-label="CW Transport, Home">
           <Image src="/logo.png" alt="CW Transport" width={124} height={58} />
         </Link>
@@ -71,7 +66,7 @@ export default function Navbar({ activePage }: { activePage: ActivePage }) {
         <BookingLink href={whatsapp} />
       </nav>
       <MobileNavbar>
-        <LeftMenu activePage={activePage} />
+        <LeftMenu activePage={activePage} tourPage={tourPage} />
         <RightMenu activePage={activePage} />
         <BookingLink href={whatsapp} />
       </MobileNavbar>

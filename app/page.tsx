@@ -41,7 +41,7 @@ export default function Home() {
                 Lihat Armada
               </Link>
               <Link
-                href="/paket-wisata-jogja"
+                href="#paket-wisata"
                 className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-ocean px-6 py-3 text-sm font-bold text-white hover:bg-ocean-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ocean"
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0">

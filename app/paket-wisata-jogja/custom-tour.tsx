@@ -37,7 +37,7 @@ function FormIcon({ name }: { name: FormIconName }) {
   );
 }
 
-function DestinationSlider({ active }: { active: boolean }) {
+function DestinationSlider() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
@@ -45,7 +45,7 @@ function DestinationSlider({ active }: { active: boolean }) {
   const slide = gallery[activeSlide];
 
   useEffect(() => {
-    if (!active || !playing || hovered || focused) return;
+    if (!playing || hovered || focused) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setInterval(() => {
@@ -55,7 +55,7 @@ function DestinationSlider({ active }: { active: boolean }) {
     }, 6000);
 
     return () => window.clearInterval(timer);
-  }, [active, playing, hovered, focused]);
+  }, [playing, hovered, focused]);
 
   function moveSlide(direction: number) {
     setPlaying(false);
@@ -126,7 +126,7 @@ function FormField({ id, label, icon, error, children }: { id: string; label: st
 type FieldName = "name" | "unit" | "destinations" | "start" | "end";
 type FormErrors = Partial<Record<FieldName, string>>;
 
-export default function CustomTour({ active }: { active: boolean }) {
+export default function CustomTour() {
   const [destinations, setDestinations] = useState<string[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
   const destinationSelect = useRef<HTMLSelectElement>(null);
@@ -188,7 +188,7 @@ export default function CustomTour({ active }: { active: boolean }) {
 
   return (
     <div className="mx-auto grid max-w-[1264px] gap-6 px-5 pt-8 pb-12 sm:px-8 lg:gap-8">
-      <DestinationSlider active={active} />
+      <DestinationSlider />
 
       <form
         method="post"
