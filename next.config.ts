@@ -10,11 +10,6 @@ const nextConfig: NextConfig = {
   redirects() {
     return [
       {
-        source: "/paket-wisata-jogja",
-        destination: "/paket-wisata-jogja/1-hari",
-        permanent: true,
-      },
-      {
         source: "/paket-wisata-jogja/keluarga",
         destination: "/paket-wisata-jogja/1-hari",
         permanent: true,

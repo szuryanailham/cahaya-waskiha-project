@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-export type TourPage = "1-hari" | "2-hari-1-malam" | "custom";
+export type TourPage = "overview" | "1-hari" | "2-hari-1-malam" | "custom";
 
 export default function TourMenu({ tourPage }: { tourPage?: TourPage }) {
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -29,6 +29,13 @@ export default function TourMenu({ tourPage }: { tourPage?: TourPage }) {
         </svg>
       </summary>
       <div className="mt-1 border-l border-ocean-line pl-3 desktop-nav:absolute desktop-nav:top-full desktop-nav:left-0 desktop-nav:z-20 desktop-nav:mt-0 desktop-nav:rounded-xl desktop-nav:border desktop-nav:bg-white desktop-nav:p-1 desktop-nav:shadow-lg">
+        <Link
+          href="/paket-wisata-jogja"
+          aria-current={tourPage === "overview" ? "page" : undefined}
+          className="block rounded-lg px-3 py-2.5 text-sm hover:bg-slate-50 aria-[current=page]:text-ocean"
+        >
+          Semua Paket Wisata Jogja
+        </Link>
         <Link
           href="/paket-wisata-jogja/1-hari"
           aria-current={tourPage === "1-hari" ? "page" : undefined}

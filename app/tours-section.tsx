@@ -32,11 +32,7 @@ export default function ToursSection({
               {description}
             </p>
             {showCatalogLink && (
-              <div className="mt-2 flex flex-wrap gap-x-5 md:justify-end">
-                <Link href="/paket-wisata-jogja/1-hari" className={catalogLink}>Wisata 1 Hari</Link>
-                <Link href="/paket-wisata-jogja/2-hari-1-malam" className={catalogLink}>Wisata 2 Hari 1 Malam</Link>
-                <Link href="/paket-wisata-jogja/custom" className={catalogLink}>Wisata Custom</Link>
-              </div>
+              <Link href="/paket-wisata-jogja" className={`mt-2 ${catalogLink}`}>Bandingkan Paket Wisata Jogja</Link>
             )}
           </div>
         </div>

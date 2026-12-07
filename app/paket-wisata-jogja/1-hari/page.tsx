@@ -24,7 +24,7 @@ export default function PaketWisataJogjaSatuHari() {
       <Navbar activePage="tours" tourPage="1-hari" />
       <main className="bg-slate-50">
         <div className="mx-auto max-w-[1264px] px-5 pt-6 sm:px-8">
-          <Link href="/#paket-wisata" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean underline underline-offset-4">
+          <Link href="/paket-wisata-jogja" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ocean underline underline-offset-4">
             <span aria-hidden="true">←</span> Paket Wisata Jogja
           </Link>
         </div>
