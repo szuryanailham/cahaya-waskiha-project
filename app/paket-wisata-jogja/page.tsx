@@ -14,7 +14,7 @@ const options = [
     href: "/paket-wisata-jogja/1-hari",
     image: "/wisata/1-borobudor.png",
     description: "Untuk perjalanan pulang-pergi dalam satu hari. Pilih salah satu rute Borobudur, Merapi, city tour, atau pantai.",
-    pricing: "Tarif per mobil",
+    pricing: "Tarif per pax berdasarkan jumlah peserta",
     linkText: "Lihat Paket 1 Hari",
   },
   {
