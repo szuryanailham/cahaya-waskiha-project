@@ -1,3 +1,6 @@
+import CoreOffer from "./core-offer";
+import Image from "next/image";
+import WhatsAppIcon from "../whatsapp-icon";
 import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
 import { whatsapp, whatsappInquiry } from "../contact";
@@ -21,40 +24,114 @@ export default function RentalMobilJogja() {
       <main>
         <section
           aria-labelledby="rental-heading"
-          className="relative isolate overflow-hidden rounded-b-3xl bg-ocean-ink px-5 pt-16 pb-10 text-white sm:px-8 md:pt-28 lg:pt-40 lg:pb-14"
+          className="relative isolate overflow-hidden rounded-b-3xl bg-ocean-ink text-white"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(10,43,64,0.98),rgba(7,87,125,0.8)),url('/background-image.png')] bg-cover bg-center"
-          />
-          <div className="mx-auto grid max-w-[1200px] items-end gap-7 md:grid-cols-[1.1fr_1fr] lg:gap-14">
-            <div>
-              <p className="flex items-center gap-2 text-sm font-semibold tracking-wide text-amber-300 uppercase">
+          <div className="relative aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:left-[16%] lg:aspect-auto">
+            <Image
+              src="/rental-mobil-poster.webp"
+              alt="Keluarga di samping mobil putih dengan latar Tugu Yogyakarta"
+              fill
+              sizes="(min-width: 1024px) 84vw, 100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover object-left"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-ocean-ink to-transparent to-25% lg:bg-linear-to-r lg:via-ocean-ink/90 lg:via-30% lg:to-60%" />
+          </div>
+          <div className="mx-auto max-w-[1264px] px-5 pt-4 pb-9 sm:px-8 lg:py-14">
+            <div className="max-w-xl lg:w-[47%]">
+              <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-amber-300 sm:text-sm">
                 <span aria-hidden="true" className="h-0.5 w-5 bg-current" />
-                CW Transport
+                TEMAN PERJALANAN ANDA DI JOGJA
               </p>
-              <h1 id="rental-heading" className="mt-4 max-w-xl text-3xl/tight font-bold sm:text-4xl/tight lg:text-5xl/tight">
-                Rental Mobil Jogja dengan Sopir
+              <h1
+                id="rental-heading"
+                className="mt-4 text-3xl/tight font-bold tracking-tight text-balance sm:text-4xl/tight xl:text-5xl/[1.12]"
+              >
+                Rental Mobil Jogja, Temani Setiap Momen Liburan Anda
               </h1>
-            </div>
-            <div className="border-l-2 border-amber-300 pl-4 sm:pl-5">
-              <p className="max-w-lg text-base/relaxed text-ocean-line">
-                Paket sewa mobil 12 jam di Daerah Istimewa Yogyakarta (DIY) sudah termasuk sopir dan BBM. Pilih mobil, Hiace, atau bus sesuai kebutuhan perjalanan Anda.
+              <p className="mt-4 max-w-lg text-base/relaxed text-ocean-line">
+                Nikmati setiap momen liburan bersama keluarga tanpa repot menyetir dan memikirkan transportasi. Cahaya Waskitha Jogja siap menemani perjalanan Anda dengan layanan rental mobil Jogja dengan sopir dalam paket 12 jam, sudah termasuk kendaraan, sopir, dan BBM.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <ul className="mt-5 space-y-2 text-sm font-semibold sm:text-base">
+                {[
+                  "Harga mulai Rp550.000/12 jam",
+                  "Pilihan armada sesuai kebutuhan",
+                  "Penjemputan sesuai permintaan",
+                ].map((benefit) => (
+                  <li key={benefit} className="flex items-center gap-3">
+                    <span aria-hidden="true" className="text-amber-300">✓</span>
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-7 flex flex-col gap-3 text-center text-sm sm:flex-row sm:flex-wrap">
                 <a
                   href={whatsappInquiry("rental")}
-                  className="inline-flex min-h-11 items-center justify-center rounded-xl bg-amber-300 px-4 py-2 text-center text-sm font-bold text-ocean-ink hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  aria-label="Cek Ketersediaan Armada via WhatsApp"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-300 px-5 py-3 font-bold text-ocean-ink hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  Cek Ketersediaan via WhatsApp
+                  <WhatsAppIcon className="size-5" />
+                  Cek Ketersediaan Armada
                 </a>
-                <a href="#unit-armada" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline">
-                  Lihat Armada <span aria-hidden="true">↓</span>
+                <a
+                  href="#unit-armada"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/60 px-4 py-3 font-semibold hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Lihat Armada &amp; Harga <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
           </div>
         </section>
+        <section
+          aria-labelledby="family-trip-heading"
+          className="bg-white px-5 py-12 text-ocean-ink sm:px-8 lg:py-18"
+        >
+          <div className="mx-auto grid max-w-2xl items-center gap-8 lg:max-w-[1200px] lg:grid-cols-[0.9fr_1fr] lg:gap-12 xl:gap-16">
+            <div className="relative aspect-video overflow-hidden rounded-3xl lg:aspect-square">
+              <Image
+                src="/rental-mobil-poster-2.webp"
+                alt="Keluarga berfoto bersama dengan latar Candi Prambanan"
+                fill
+                sizes="(min-width: 1280px) 960px, (min-width: 1024px) 78vw, (min-width: 736px) 672px, 100vw"
+                loading="lazy"
+                className="object-cover object-right"
+              />
+            </div>
+            <div>
+              <p className="flex items-center gap-3 text-xs font-bold tracking-widest text-ocean">
+                <span aria-hidden="true" className="h-0.5 w-6 shrink-0 bg-amber-400" />
+                LIBURAN SEHARUSNYA MENJADI MOMEN BAHAGIA
+              </p>
+              <h2
+                id="family-trip-heading"
+                className="mt-4 text-3xl/tight font-bold tracking-tight text-balance lg:text-4xl/tight"
+              >
+                Nikmati Kebersamaan, Tanpa Repot Memikirkan Perjalanan
+              </h2>
+              <div className="mt-6 space-y-5 text-base/relaxed text-slate-600">
+                <p>
+                  Yogyakarta selalu punya alasan untuk dirindukan. Kekayaan budaya, kuliner khas, dan beragam destinasi wisata menjadikan kota istimewa ini tempat yang menyenangkan untuk menciptakan kenangan bersama keluarga.
+                </p>
+                <p>
+                  Namun, di balik antusiasme liburan, sering kali muncul berbagai kekhawatiran. Mulai dari memilih transportasi yang terpercaya, menentukan kendaraan yang nyaman untuk keluarga, hingga merencanakan rute perjalanan. Liburan yang seharusnya menyenangkan justru bisa berakhir melelahkan.
+                </p>
+                <p>
+                  Itulah mengapa{" "}
+                  <strong className="text-ocean">
+                    Cahaya Waskitha Jogja hadir sebagai teman perjalanan Anda.
+                  </strong>{" "}
+                  Dengan layanan rental mobil lengkap bersama sopir dan BBM, Anda dapat lebih fokus menikmati perjalanan dan menciptakan momen berharga bersama keluarga.
+                </p>
+                <p className="border-l-2 border-amber-400 pl-4 font-semibold text-ocean-ink">
+                  Biarkan kami membantu perjalanan Anda, sementara Anda menikmati setiap momen kebersamaan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <CoreOffer />
         <UnitsSection whatsapp={whatsapp} catalog />
         <RentalFaq />
       </main>
