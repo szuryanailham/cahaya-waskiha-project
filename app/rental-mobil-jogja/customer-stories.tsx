@@ -13,7 +13,6 @@ const stories = [
       "Di tengah kesibukan sehari-hari, perjalanan bersama rekan kerja menjadi kesempatan untuk melepas penat dan mempererat kebersamaan. Rombongan FKUP UAD menikmati momen seperti ini saat berwisata bersama di kawasan Gunung Bromo.",
       "Cahaya Waskitha Jogja hadir sebagai teman perjalanan untuk membantu kebutuhan transportasi rombongan, baik di dalam maupun luar kota Jogja.",
     ],
-    illustration: false,
   },
   {
     image: "/testimony/testimony-2.webp",
@@ -22,9 +21,8 @@ const stories = [
     title: "Lebih Banyak Waktu untuk Mereka yang Anda Sayangi",
     paragraphs: [
       "Liburan bersama keluarga bukan sekadar mengunjungi tempat wisata, tetapi tentang menikmati waktu berharga bersama orang-orang tersayang.",
-      "Seperti cerita keluarga Bapak Andi dari Jakarta Selatan yang menjelajahi Jogja bersama sopir. Sepanjang perjalanan, mereka bisa mengobrol dan berbagi tawa tanpa perlu repot menyetir sendiri.",
+      "Saat menjelajahi Jogja, keluarga Bapak Andi dari Jakarta Selatan memilih layanan rental mobil dengan sopir dari Cahaya Waskitha Jogja. Tanpa perlu menyetir sendiri, Bapak Andi pun bisa ikut mengobrol dan tertawa bersama keluarga sepanjang perjalanan.",
     ],
-    illustration: true,
   },
   {
     image: "/testimony/testimony-3.webp",
@@ -35,19 +33,17 @@ const stories = [
       "Liburan bersama keluarga besar tentu menjadi lebih menyenangkan ketika semua dapat menikmati perjalanan bersama. Namun, menentukan kendaraan yang sesuai terkadang menjadi tantangan tersendiri.",
       "Begitu pula dengan keluarga Ibu Susan dari Surabaya saat merencanakan liburan ke Jogja. Dari berbagai pilihan armada Cahaya Waskitha Jogja, mereka bisa memilih kendaraan yang cukup luas untuk seluruh anggota keluarga dan barang bawaan mereka.",
     ],
-    illustration: true,
   },
   {
     image: "/testimony/testimony-4.webp",
     alt: "Dua orang di samping mobil hitam di depan air mancur bertuliskan Prambanan",
     category: "Business Trip",
-    title: "Menikmati Prambanan di Sela Perjalanan Dinas",
+    title: "Perjalanan Dinas Bapak Arief dari Stasiun Tugu",
     paragraphs: [
-      "Perjalanan dinas yang mendadak terkadang membuat kesulitan menentukan transportasi yang sesuai dengan jadwal kerja. Cahaya Waskitha Jogja hadir sebagai teman perjalanan untuk membantu kebutuhan transportasi Anda.",
-      "Seperti cerita perjalanan Bapak Arief dari Semarang. Di sela agenda kunjungan kerja di Yogyakarta untuk menghadiri acara peresmian",
-      "Dengan layanan rental mobil bersama sopir, penjemputan dari Stasiun Tugu hingga perjalanan menuju Prambanan dapat disesuaikan dengan jadwal kedatangan",
+      "Saat harus bepergian mendadak untuk urusan dinas, Anda mungkin kesulitan mencari transportasi yang sesuai dengan jadwal kedatangan kereta. Cahaya Waskitha Jogja siap membantu Anda mengatur penjemputan di stasiun.",
+      "Bapak Arief dari Semarang, misalnya, datang ke Yogyakarta untuk menghadiri acara peresmian dalam rangka kunjungan kerja.",
+      "Dengan layanan rental mobil bersama sopir, Bapak Arief bisa mengatur waktu penjemputan di Stasiun Tugu sesuai jadwal kedatangan keretanya. Setibanya di stasiun, beliau bisa langsung melanjutkan perjalanan ke lokasi acara.",
     ],
-    illustration: true,
   },
 ];
 
@@ -86,9 +82,6 @@ export default function CustomerStories() {
                 {story.paragraphs.map((paragraph) => (
                   <p key={paragraph} className="mt-4 text-base/relaxed text-slate-600">{paragraph}</p>
                 ))}
-                {story.illustration && (
-                  <small className="mt-auto pt-5 text-sm text-slate-600 italic">Ilustrasi Perjalanan</small>
-                )}
               </div>
             </article>
           ))}
