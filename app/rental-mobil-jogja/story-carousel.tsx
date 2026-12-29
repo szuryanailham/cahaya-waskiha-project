@@ -3,7 +3,9 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export default function StoryCarousel({ header, children }: { header: ReactNode; children: ReactNode }) {
+export default function StoryCarousel({ header, children, reviews = false }: { reviews?: boolean; header: ReactNode; children: ReactNode }) {
+  const trackId = reviews ? "review-track" : "story-track";
+  const label = reviews ? "Ulasan" : "Cerita";
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [positions, setPositions] = useState<number[]>([]);
@@ -78,8 +80,8 @@ export default function StoryCarousel({ header, children }: { header: ReactNode;
               <button
                 key={step}
                 type="button"
-                aria-label={step < 0 ? "Cerita sebelumnya" : "Cerita berikutnya"}
-                aria-controls="story-track"
+                aria-label={`${label} ${step < 0 ? "sebelumnya" : "berikutnya"}`}
+                aria-controls={trackId}
                 aria-disabled={positions[active + step] === undefined}
                 onClick={() => goTo(active + step)}
                 className="grid size-11 cursor-pointer place-items-center rounded-full border border-ocean-line bg-white text-ocean hover:border-ocean aria-disabled:cursor-default aria-disabled:opacity-40"
@@ -91,12 +93,12 @@ export default function StoryCarousel({ header, children }: { header: ReactNode;
         </div>
       </div>
       <div
-        id="story-track"
+        id={trackId}
         ref={track}
         role="group"
-        aria-label="Cerita perjalanan"
+        aria-label={reviews ? "Ulasan pelanggan" : "Cerita perjalanan"}
         tabIndex={0}
-        className="relative grid auto-cols-[90%] grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] md:auto-cols-[calc((100%-1.5rem)/2)] md:gap-6 lg:auto-cols-[calc((100%-3rem)/3)]"
+        className={`relative grid grid-flow-col snap-x snap-mandatory gap-4 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none] ${reviews ? "auto-cols-[min(85%,18rem)]" : "auto-cols-[90%] md:auto-cols-[calc((100%-1.5rem)/2)] md:gap-6 lg:auto-cols-[calc((100%-3rem)/3)]"}`}
       >
         {children}
       </div>
@@ -105,9 +107,9 @@ export default function StoryCarousel({ header, children }: { header: ReactNode;
           <button
             key={left}
             type="button"
-            aria-label={`Tampilkan halaman cerita ${index + 1}`}
+            aria-label={`Tampilkan halaman ${label.toLowerCase()} ${index + 1}`}
             aria-current={index === active ? "page" : undefined}
-            aria-controls="story-track"
+            aria-controls={trackId}
             onClick={() => goTo(index)}
             className="grid w-8 cursor-pointer place-items-center"
           >

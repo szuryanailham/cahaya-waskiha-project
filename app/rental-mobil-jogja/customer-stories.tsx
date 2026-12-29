@@ -18,6 +18,7 @@ const stories = [
     image: "/testimony/testimony-2.webp",
     alt: "Keluarga berpiknik di bawah kanopi putih di tengah sawah",
     category: "Family Trip",
+    isIllustration: true,
     title: "Lebih Banyak Waktu untuk Mereka yang Anda Sayangi",
     paragraphs: [
       "Liburan bersama keluarga bukan sekadar mengunjungi tempat wisata, tetapi tentang menikmati waktu berharga bersama orang-orang tersayang.",
@@ -28,6 +29,7 @@ const stories = [
     image: "/testimony/testimony-3.webp",
     alt: "Keluarga besar berpose di jalur pejalan kaki dengan latar perbukitan",
     category: "Big Family Trip",
+    isIllustration: true,
     title: "Satu Perjalanan, Banyak Cerita Bersama Keluarga",
     paragraphs: [
       "Liburan bersama keluarga besar tentu menjadi lebih menyenangkan ketika semua dapat menikmati perjalanan bersama. Namun, menentukan kendaraan yang sesuai terkadang menjadi tantangan tersendiri.",
@@ -38,11 +40,10 @@ const stories = [
     image: "/testimony/testimony-4.webp",
     alt: "Dua orang di samping mobil hitam di depan air mancur bertuliskan Prambanan",
     category: "Business Trip",
+    isIllustration: true,
     title: "Perjalanan Dinas Bapak Arief dari Stasiun Tugu",
     paragraphs: [
-      "Saat harus bepergian mendadak untuk urusan dinas, Anda mungkin kesulitan mencari transportasi yang sesuai dengan jadwal kedatangan kereta. Cahaya Waskitha Jogja siap membantu Anda mengatur penjemputan di stasiun.",
-      "Bapak Arief dari Semarang, misalnya, datang ke Yogyakarta untuk menghadiri acara peresmian dalam rangka kunjungan kerja.",
-      "Dengan layanan rental mobil bersama sopir, Bapak Arief bisa mengatur waktu penjemputan di Stasiun Tugu sesuai jadwal kedatangan keretanya. Setibanya di stasiun, beliau bisa langsung melanjutkan perjalanan ke lokasi acara.",
+      "Perjalanan dinas mendadak ke Jogja tak perlu membuat Anda repot mencari transportasi. Seperti cerita perjalanan Bapak Arief dari Semarang, layanan rental mobil bersama Cahaya Waskitha Jogja membantu mengatur penjemputan di Stasiun Tugu sesuai jadwal kedatangan kereta, sehingga perjalanan menuju lokasi acara menjadi lebih praktis dan nyaman.",
     ],
   },
 ];
@@ -77,7 +78,14 @@ export default function CustomerStories() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
-                <p className="text-sm font-bold text-ocean">{story.category}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-bold text-ocean">{story.category}</p>
+                  {story.isIllustration && (
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-800">
+                      Cerita ilustrasi
+                    </span>
+                  )}
+                </div>
                 <h3 className="mt-2 text-xl/tight font-bold text-balance">{story.title}</h3>
                 {story.paragraphs.map((paragraph) => (
                   <p key={paragraph} className="mt-4 text-base/relaxed text-slate-600">{paragraph}</p>

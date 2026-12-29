@@ -1,5 +1,7 @@
 import CoreOffer from "./core-offer";
 import CustomerStories from "./customer-stories";
+import CustomerReviews from "./customer-reviews";
+import TravelGallery from "./travel-gallery";
 import WhyChooseUs from "./why-choose-us";
 import Image from "next/image";
 import WhatsAppIcon from "../whatsapp-icon";
@@ -137,6 +139,8 @@ export default function RentalMobilJogja() {
         <UnitsSection whatsapp={whatsapp} catalog />
         <WhyChooseUs />
         <CustomerStories />
+        <CustomerReviews />
+        <TravelGallery />
         <RentalFaq />
       </main>
       <SiteFooter service="rental" />
