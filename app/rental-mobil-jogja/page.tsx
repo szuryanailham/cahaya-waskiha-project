@@ -136,9 +136,7 @@ export default function RentalMobilJogja() {
         <CoreOffer />
         <UnitsSection whatsapp={whatsapp} catalog />
         <WhyChooseUs />
-        {(process.env.NODE_ENV === "development" || process.env.STORY_PHOTOS_APPROVED === "true") && (
-          <CustomerStories />
-        )}
+        <CustomerStories />
         <RentalFaq />
       </main>
       <SiteFooter service="rental" />
