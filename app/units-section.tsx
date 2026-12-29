@@ -70,7 +70,7 @@ export default function UnitsSection({ whatsapp, catalog = false }: { whatsapp: 
           </p>
         </section>
 
-        <UnitCards whatsapp={whatsapp} />
+        <UnitCards whatsapp={whatsapp} catalog={catalog} />
       </div>
     </section>
   );

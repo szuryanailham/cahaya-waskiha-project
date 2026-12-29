@@ -1,4 +1,6 @@
 import CoreOffer from "./core-offer";
+import CustomerStories from "./customer-stories";
+import WhyChooseUs from "./why-choose-us";
 import Image from "next/image";
 import WhatsAppIcon from "../whatsapp-icon";
 import SiteFooter from "../site-footer";
@@ -133,6 +135,10 @@ export default function RentalMobilJogja() {
         </section>
         <CoreOffer />
         <UnitsSection whatsapp={whatsapp} catalog />
+        <WhyChooseUs />
+        {(process.env.NODE_ENV === "development" || process.env.STORY_PHOTOS_APPROVED === "true") && (
+          <CustomerStories />
+        )}
         <RentalFaq />
       </main>
       <SiteFooter service="rental" />

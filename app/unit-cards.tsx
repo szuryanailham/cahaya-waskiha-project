@@ -1,11 +1,12 @@
 "use client";
 
+import FleetCard from "./fleet-card";
 import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { units } from "./units";
 import WhatsAppIcon from "./whatsapp-icon";
 
-export default function UnitCards({ whatsapp }: { whatsapp: string }) {
+export default function UnitCards({ whatsapp, catalog }: { whatsapp: string; catalog: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [selectedUnit, setSelectedUnit] = useState<(typeof units)[number] | null>(null);
   const [expandedRates, setExpandedRates] = useState<string[]>([]);
@@ -13,6 +14,21 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
 
   return (
     <>
+      {catalog ? (
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {units.map((unit) => (
+            <FleetCard
+              key={unit.id}
+              unit={unit}
+              whatsapp={whatsapp}
+              onPreview={() => {
+                setSelectedUnit(unit);
+                dialog.current?.showModal();
+              }}
+            />
+          ))}
+        </ul>
+      ) : (
       <ul className="grid grid-cols-1 gap-5 min-[420px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {units.map((unit, index) => {
           const { id, image, name, price, passengers, luggage } = unit;
@@ -112,6 +128,7 @@ export default function UnitCards({ whatsapp }: { whatsapp: string }) {
           );
         })}
       </ul>
+      )}
       <dialog
         ref={dialog}
         aria-labelledby="unit-lightbox-title"
