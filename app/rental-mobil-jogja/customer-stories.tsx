@@ -1,4 +1,5 @@
 import Image from "next/image";
+import kartoFamily from "../../public/testimony/testimony-2.webp";
 import { whatsappInquiry } from "../contact";
 import WhatsAppIcon from "../whatsapp-icon";
 import StoryCarousel from "./story-carousel";
@@ -7,7 +8,7 @@ const stories = [
   {
     image: "/testimony/testimony-1.webp",
     alt: "Rombongan duduk bersama di dekat tenda dan jip dengan latar pegunungan",
-    category: "Perjalanan Rombongan",
+    category: "FKUP UAD",
     title: "Kebersamaan Tanpa Batas, Kenangan yang Tak Terlupakan",
     paragraphs: [
       "Di tengah kesibukan sehari-hari, perjalanan bersama rekan kerja menjadi kesempatan untuk melepas penat dan mempererat kebersamaan. Rombongan FKUP UAD menikmati momen seperti ini saat berwisata bersama di kawasan Gunung Bromo.",
@@ -15,14 +16,14 @@ const stories = [
     ],
   },
   {
-    image: "/testimony/testimony-2.webp",
-    alt: "Keluarga berpiknik di bawah kanopi putih di tengah sawah",
-    category: "Family Trip",
-    isIllustration: true,
-    title: "Lebih Banyak Waktu untuk Mereka yang Anda Sayangi",
+    image: kartoFamily.src,
+    alt: "Karto Family berfoto bersama di depan tebing bertuliskan On The Rock di Gunungkidul",
+    imagePosition: "50% 72%",
+    category: "Karto Family — Family Trip",
+    title: "Menjelajahi Keindahan Gunungkidul Bersama Keluarga",
     paragraphs: [
-      "Liburan bersama keluarga bukan sekadar mengunjungi tempat wisata, tetapi tentang menikmati waktu berharga bersama orang-orang tersayang.",
-      "Saat menjelajahi Jogja, keluarga Bapak Andi dari Jakarta Selatan memilih layanan rental mobil dengan sopir dari Cahaya Waskitha Jogja. Tanpa perlu menyetir sendiri, Bapak Andi pun bisa ikut mengobrol dan tertawa bersama keluarga sepanjang perjalanan.",
+      "Liburan ke Gunungkidul kini tak perlu repot memikirkan transportasi. Cahaya Waskitha Jogja siap menemani perjalanan Anda dengan layanan rental mobil bersama sopir.",
+      "Seperti perjalanan Karto Family saat menikmati liburan satu hari di Gunungkidul. Dengan armada Toyota Hiace Premio dari Cahaya Waskitha Jogja, mereka dapat menikmati perjalanan dengan lebih nyaman, tanpa lelah menyetir, dan lebih fokus menciptakan kenangan indah bersama keluarga.",
     ],
   },
   {
@@ -74,6 +75,7 @@ export default function CustomerStories() {
                   fill
                   loading="lazy"
                   sizes="(min-width: 1264px) 384px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 90vw"
+                  style={{ objectPosition: story.imagePosition }}
                   className="object-cover"
                 />
               </div>

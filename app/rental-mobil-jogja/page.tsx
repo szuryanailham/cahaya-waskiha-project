@@ -1,7 +1,10 @@
+import BackToTop from "./back-to-top";
 import CoreOffer from "./core-offer";
 import CustomerStories from "./customer-stories";
 import CustomerReviews from "./customer-reviews";
+import BookingProcess from "./booking-process";
 import TravelGallery from "./travel-gallery";
+import RentalTerms from "./rental-terms";
 import WhyChooseUs from "./why-choose-us";
 import Image from "next/image";
 import WhatsAppIcon from "../whatsapp-icon";
@@ -25,7 +28,7 @@ export default function RentalMobilJogja() {
   return (
     <>
       <Navbar activePage="rental" />
-      <main>
+      <main id="rental-top" tabIndex={-1}>
         <section
           aria-labelledby="rental-heading"
           className="relative isolate overflow-hidden rounded-b-3xl bg-ocean-ink text-white"
@@ -137,13 +140,16 @@ export default function RentalMobilJogja() {
         </section>
         <CoreOffer />
         <UnitsSection whatsapp={whatsapp} catalog />
+        <RentalTerms />
         <WhyChooseUs />
         <CustomerStories />
         <CustomerReviews />
         <TravelGallery />
+        <BookingProcess />
         <RentalFaq />
       </main>
       <SiteFooter service="rental" />
+      <BackToTop />
     </>
   );
 }

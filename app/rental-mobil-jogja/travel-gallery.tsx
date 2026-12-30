@@ -9,9 +9,10 @@ const photos = [
   ["IMG-20260820-WA0029.webp", "Wisatawan menaiki mobil klasik merah", "row-span-2 aspect-[3/4] lg:col-start-2 lg:row-start-1"],
   ["IMG-20260816-WA0004.webp", "Penumpang di samping minibus putih di bawah pepohonan", ""],
   ["IMG-20260904-WA0012.webp", "Minibus putih di depan gedung", ""],
-  ["IMG-20261111-WA0021.webp", "Minibus hitam di area parkir yang rindang", "col-span-2 aspect-[3/2] lg:col-span-1 lg:aspect-auto"],
+  ["IMG-20261111-WA0021.webp", "Minibus hitam di area parkir yang rindang", "aspect-[3/4] lg:aspect-auto"],
   ["IMG-20260929-WA0036.webp", "Mobil putih di area parkir terbuka", "lg:col-start-4 aspect-[3/4] lg:row-span-2 lg:row-start-1"],
   ["IMG-20261204-WA0033.webp", "Pengemudi berdiri di samping mobil hitam", "lg:col-start-5 aspect-[3/4] lg:row-span-2 lg:row-start-1"],
+  ["documentasi-8.webp", "Rombongan keluarga berfoto bersama di jalan permukiman", "aspect-[3/4] lg:col-start-6 lg:row-span-2 lg:row-start-1"],
 ];
 
 export default function TravelGallery() {
@@ -26,7 +27,7 @@ export default function TravelGallery() {
         <h2 id="gallery-heading" className="mt-3 text-3xl/tight font-bold lg:text-4xl/tight">
           Dokumentasi Perjalanan
         </h2>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:grid-rows-2">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6 lg:grid-rows-2">
           {photos.map(([file, alt, layout], index) => (
             <button
               key={file}
@@ -43,7 +44,8 @@ export default function TravelGallery() {
                 src={`/documentasi/${file}`}
                 alt={alt}
                 fill
-                sizes={index === 0 || index === 4 ? "(min-width: 1024px) 20vw, 100vw" : "(min-width: 1024px) 20vw, 50vw"}
+                sizes={index === 0 ? "(min-width: 1024px) 17vw, 100vw" : "(min-width: 1024px) 17vw, 50vw"}
+                style={file === "documentasi-8.webp" ? { objectPosition: "50% 75%" } : undefined}
                 className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
               />
             </button>
