@@ -32,7 +32,7 @@ function FaqItem({ id, question, answer }: FaqEntry) {
         className={`grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-250 motion-safe:ease-in-out ${expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
       >
         <div className="min-h-0 overflow-hidden">
-          <p className="px-4 pb-4 text-sm/relaxed text-slate-700 sm:px-5 sm:text-base/relaxed">{answer}</p>
+          <p className="px-4 pb-4 text-sm/relaxed whitespace-pre-line text-slate-700 sm:px-5 sm:text-base/relaxed">{answer}</p>
         </div>
       </div>
     </div>

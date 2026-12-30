@@ -55,7 +55,7 @@ export default function RentalMobilJogja() {
                 id="rental-heading"
                 className="mt-4 text-3xl/tight font-bold tracking-tight text-balance sm:text-4xl/tight xl:text-5xl/[1.12]"
               >
-                Rental Mobil Jogja, Temani Setiap Momen Liburan Anda
+                Rental Mobil Jogja dengan Sopir, Temani Setiap Momen Liburan Anda di Jogja
               </h1>
               <p className="mt-4 max-w-lg text-base/relaxed text-ocean-line">
                 Nikmati setiap momen liburan bersama keluarga tanpa repot menyetir dan memikirkan transportasi. Cahaya Waskitha Jogja siap menemani perjalanan Anda dengan layanan rental mobil Jogja dengan sopir dalam paket 12 jam, sudah termasuk kendaraan, sopir, dan BBM.

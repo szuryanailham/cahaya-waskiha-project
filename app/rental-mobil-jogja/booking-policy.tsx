@@ -6,22 +6,38 @@ const policies = [
   {
     icon: Wallet,
     title: "Uang Muka (DP)",
-    description: "Informasi mengenai uang muka dan konfirmasi ketersediaan armada dapat dikonsultasikan langsung dengan admin saat pemesanan.",
+    description: (
+      <p>
+        Untuk mengonfirmasi pemesanan armada, pelanggan dapat melakukan pembayaran uang muka (DP) minimal <strong>30% dari total biaya sewa</strong> setelah mencapai kesepakatan penyewaan dengan admin.
+      </p>
+    ),
   },
   {
     icon: CreditCard,
     title: "Pembayaran & Pelunasan",
-    description: "Metode pembayaran dan jadwal pelunasan akan diinformasikan oleh admin sebelum Anda mengonfirmasi pemesanan.",
+    description: (
+      <p>
+        Pelunasan biaya sewa dapat dilakukan pada H-1 atau sebelum penjemputan. Adapun biaya tambahan seperti tol, parkir, dan overtime dapat dibayarkan setelah layanan selesai.
+      </p>
+    ),
   },
   {
     icon: CalendarX,
-    title: "Pembatalan Pemesanan",
-    description: "Apabila terdapat perubahan rencana perjalanan, hubungi admin untuk mengetahui ketentuan pembatalan dan pengembalian dana yang berlaku.",
+    title: "Ketentuan Pembatalan",
+    description: (
+      <p>
+        Kami memahami bahwa rencana perjalanan dapat berubah sewaktu-waktu. Oleh karena itu, Cahaya Waskitha Jogja memberikan pengembalian DP sebesar <strong>100% untuk pembatalan H-3 atau lebih awal</strong> dan <strong>50% untuk pembatalan H-2</strong>. Sementara itu, pembatalan pada hari keberangkatan (Hari H) tidak dapat memperoleh pengembalian DP sebagai kompensasi atas armada yang telah dipersiapkan dan dialokasikan khusus untuk perjalanan Anda.
+      </p>
+    ),
   },
   {
     icon: CalendarClock,
     title: "Perubahan Jadwal",
-    description: "Hubungi admin apabila Anda perlu mengubah jadwal perjalanan. Perubahan jadwal mengikuti ketersediaan armada dan ketentuan pemesanan.",
+    description: (
+      <p>
+        Pelanggan yang ingin mengubah jadwal penyewaan dapat segera menghubungi admin. Setelah jadwal baru disepakati, pelanggan dapat meminta invoice yang telah diperbarui sesuai kesepakatan.
+      </p>
+    ),
   },
 ];
 
@@ -48,7 +64,7 @@ export default function BookingPolicy() {
               <span className="text-sm font-bold tracking-wider tabular-nums">{String(index + 1).padStart(2, "0")}</span>
             </div>
             <h3 className="mt-4 text-xl/tight font-bold text-balance lg:min-h-[2lh]">{title}</h3>
-            <p className="mt-2 text-base/relaxed text-slate-600">{description}</p>
+            <div className="mt-2 text-base/relaxed text-slate-600">{description}</div>
           </li>
         ))}
       </ol>

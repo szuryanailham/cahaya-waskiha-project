@@ -2,28 +2,29 @@ import Faq from "./faq";
 
 const questions = [
   {
-    question: "Wilayah mana saja yang tercakup dalam tarif paket 12 jam di DIY?",
+    question: "Wilayah mana saja yang tercakup dalam tarif paket rental 12 jam?",
     answer:
-      "Tarif paket 12 jam berlaku di seluruh Daerah Istimewa Yogyakarta (DIY), meliputi Kota Yogyakarta, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Perjalanan ke pantai di Gunungkidul dikenakan tambahan Rp 50.000.",
+      "Paket rental mobil 12 jam Cahaya Waskitha Jogja berlaku di seluruh wilayah DIY, meliputi Kota Yogyakarta, Sleman, Bantul, Kulon Progo, dan Gunungkidul. Khusus perjalanan menuju kawasan pantai Gunungkidul, dikenakan tambahan Rp50.000 untuk kebutuhan operasional armada dan sopir.",
   },
   {
-    question: "Bagaimana tarif sewa untuk perjalanan di luar DIY?",
-    answer: "Tarif perjalanan di luar DIY disesuaikan dengan kota tujuan dan jenis armada yang digunakan.",
+    question: "Apakah Cahaya Waskitha Jogja melayani rental mobil ke luar kota?",
+    answer:
+      "Tentu! Kami siap menemani perjalanan Anda, baik untuk liburan keluarga maupun perjalanan dinas ke luar kota Jogja. Tarif sewa disesuaikan dengan daerah tujuan dan pilihan armada. Silakan hubungi admin untuk mendapatkan estimasi biaya sesuai kebutuhan perjalanan Anda.",
   },
   {
-    question: "Kapan durasi sewa dimulai dan berapa biaya tambahannya?",
+    question: "Kapan durasi rental dimulai dan berapa biaya overtime?",
     answer:
-      "Durasi 12 jam dihitung sejak kendaraan siap di lokasi penjemputan. Jika melebihi 12 jam, biaya tambahan sebesar 10% dari harga sewa per jam berlaku untuk semua armada.",
+      "Durasi rental 12 jam dimulai sejak armada tiba di lokasi penjemputan yang telah disepakati. Apabila perjalanan melebihi durasi tersebut, akan dikenakan biaya overtime sebesar 10% dari harga sewa armada.",
   },
   {
-    question: "Apa saja yang termasuk dalam harga sewa?",
+    question: "Apa saja yang termasuk dalam harga sewa mobil?",
     answer:
-      "Tarif paket 12 jam di DIY mencakup kendaraan, sopir, dan BBM. Adapun biaya parkir, tol, retribusi, konsumsi sopir, dan tip sopir ditanggung penyewa di luar tarif sewa.",
+      "Paket rental mobil Jogja selama 12 jam sudah mencakup kendaraan, layanan sopir, dan BBM sesuai cakupan wilayah. Anda dapat menikmati perjalanan tanpa repot menyetir sendiri.\n\nBiaya parkir, tol, retribusi, konsumsi sopir, dan tip sopir belum termasuk dalam harga paket.",
   },
   {
     question: "Di mana saja saya bisa dijemput?",
     answer:
-      "Penjemputan tersedia sesuai permintaan tanpa biaya tambahan, termasuk di Bandara YIA, Stasiun Tugu, Stasiun Lempuyangan, hotel, atau homestay.",
+      "Kami menyediakan layanan penjemputan yang fleksibel sesuai kebutuhan perjalanan Anda, mulai dari Bandara YIA, Stasiun Tugu, Stasiun Lempuyangan, hotel, homestay, hingga lokasi lain yang telah disepakati bersama admin.\n\nSetibanya di Jogja, Anda dapat langsung memulai perjalanan bersama Cahaya Waskitha Jogja tanpa repot mencari transportasi.",
   },
 ];
 
