@@ -81,9 +81,9 @@ export async function TravelArticle({ post, sections }: { post: Article; section
       <main className="bg-slate-50 px-5 py-8 text-ocean-ink sm:px-8 lg:py-12">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
         <article className="mx-auto max-w-[1100px]">
-          <nav aria-label="Breadcrumb" className="mb-8 flex gap-2 text-sm text-slate-600">
+          <nav aria-label="Breadcrumb" className="mb-4 flex gap-1 text-xs text-slate-600 sm:mb-8 sm:gap-2 sm:text-sm">
             {crumbs.slice(0, -1).map(({ name, path }) => (
-              <span key={path}><Link className="mr-2 text-ocean hover:underline" href={path}>{name}</Link> /</span>
+              <span key={path} className="shrink-0"><Link className="mr-1 text-ocean hover:underline sm:mr-2" href={path}>{name}</Link> /</span>
             ))}
             <span aria-current="page" className="truncate">{post.title}</span>
           </nav>
