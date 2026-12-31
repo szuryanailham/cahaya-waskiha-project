@@ -1,3 +1,4 @@
+import { budgetArticle } from "./budget-liburan-ke-jogja/article";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
@@ -34,4 +35,11 @@ export async function getPosts() {
   );
 
   return posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+// Register new TSX pages here for the blog index, related articles and sitemap.
+// getPosts stays limited to legacy Markdown to avoid duplicate static routes.
+export async function getAllPosts() {
+  const articles = [budgetArticle, ...await getPosts()];
+  return articles.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }

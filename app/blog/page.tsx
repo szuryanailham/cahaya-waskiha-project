@@ -2,7 +2,7 @@ import SiteFooter from "../site-footer";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { formatPostDate, getPosts } from "./posts";
+import { formatPostDate, getAllPosts } from "./posts";
 
 import { canonicalAlternates } from "../seo";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const posts = await getPosts();
+  const posts = await getAllPosts();
 
   return (
     <>
