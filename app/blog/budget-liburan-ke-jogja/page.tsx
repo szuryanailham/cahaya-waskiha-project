@@ -302,7 +302,7 @@ function ThirdDay() {
       />
       <h3 id="malioboro">Malioboro</h3>
       <DestinationPhoto file="malioboro.webp" alt="Lampu jalan dan bangunan bersejarah di kawasan Malioboro saat senja" />
-      <p>Setelah tiga hari menghabiskan waktu berlibur bersama keluarga di Yogyakarta, kini saatnya berburu oleh-oleh untuk dibawa pulang. Salah satu destinasi yang sayang untuk dilewatkan adalah Malioboro, kawasan ikonik yang menjadi bagian dari identitas Kota Yogyakarta.</p>
+      <p>Setelah dua hari menghabiskan waktu berlibur bersama keluarga di Yogyakarta, kini saatnya berburu oleh-oleh untuk dibawa pulang. Salah satu destinasi yang sayang untuk dilewatkan adalah Malioboro, kawasan ikonik yang menjadi bagian dari identitas Kota Yogyakarta.</p>
       <p>Bukan sekadar pusat perbelanjaan oleh-oleh, Malioboro menawarkan suasana yang begitu khas dan syahdu. Deretan pertokoan, bangunan bersejarah, keramahan masyarakat, hingga alunan musik dari para seniman jalanan yang sesekali menghibur pengunjung turut menciptakan suasana yang membuat wisatawan merindukan kota istimewa ini.</p>
       <p>Di sepanjang kawasan Malioboro, Anda dapat menemukan berbagai pilihan oleh-oleh khas Jogja, mulai dari pakaian batik, kaus, kerajinan tangan, aksesori, hingga makanan tradisional seperti bakpia dan yangko. Pilihan harga yang beragam memungkinkan Anda berbelanja sesuai dengan anggaran liburan keluarga.</p>
       <p>Luangkan waktu untuk berjalan santai, menikmati kuliner, dan mengabadikan momen terakhir bersama keluarga sebelum kembali ke kota asal.</p>
