@@ -20,6 +20,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <FloatingWhatsApp />
         </Suspense>
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            gtag('js', new Date());
+          `}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-KSVLSHR9"
+          strategy="afterInteractive"
+          async
+        />
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="73iLZzefQlA04kjUkd8cJw"
