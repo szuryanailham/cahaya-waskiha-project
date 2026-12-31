@@ -43,7 +43,9 @@ function BudgetSummary() {
 function Overview() {
   return (
     <>
-      <p>Liburan Natal dan Tahun Baru menjadi momen yang tepat untuk menghabiskan waktu bersama keluarga. Salah satu destinasi yang layak dipertimbangkan untuk menikmati liburan akhir tahun adalah Yogyakarta.</p>
+      <BudgetSummary />
+      <p>Simulasi untuk dua orang dewasa dan dua anak ini belum termasuk biaya perjalanan dari kota asal menuju Jogja. Harga dan jam kunjungan dapat berubah, terutama saat musim liburan.</p>
+      <p>Punya waktu tiga hari untuk berlibur bersama keluarga? Jogja bisa jadi pilihan untuk mengisi akhir pekan panjang, libur sekolah, atau libur Natal dan Tahun Baru.</p>
       <p>Selain memiliki kekayaan budaya, bangunan bersejarah, dan kuliner yang khas, kota istimewa ini juga menawarkan pesona alam yang memanjakan mata. Mulai dari deretan pantai berpasir putih di Gunungkidul hingga sejuknya suasana kaki Gunung Merapi, Yogyakarta seakan selalu siap menyambut setiap wisatawan yang datang berkunjung.</p>
       <p>Namun, di balik antusiasme merencanakan liburan, sering kali muncul berbagai pertanyaan. Berapa budget liburan ke Jogja untuk satu keluarga? Bagaimana menentukan destinasi dan rute perjalanan yang nyaman? Serta bagaimana mengatur biaya transportasi, penginapan, kuliner, dan tiket wisata agar tidak melebihi anggaran?</p>
       <p>Oleh karena itu, <BrandLink /> telah menyiapkan panduan budget liburan ke Jogja 3 hari 2 malam untuk keluarga, lengkap dengan rekomendasi itinerary, estimasi biaya perjalanan, dan tips mengatur anggaran. Dengan perencanaan yang matang, Anda dapat menikmati setiap momen kebersamaan bersama keluarga tanpa perlu terlalu khawatir memikirkan pengeluaran.</p>
@@ -313,8 +315,6 @@ function Estimates() {
   return (
     <>
       <p>Setelah mengetahui berbagai destinasi wisata yang dapat dikunjungi, berikut estimasi budget liburan ke Jogja selama 3 hari 2 malam untuk keluarga yang terdiri dari dua orang dewasa dan dua anak.</p>
-      <BudgetSummary />
-      <p>Simulasi untuk dua orang dewasa dan dua anak ini belum termasuk biaya perjalanan dari kota asal menuju Jogja. Harga dan jam kunjungan dapat berubah, terutama saat musim liburan.</p>
       <h3 id="estimasi-biaya-tiket-wisata">Estimasi Biaya Tiket Wisata</h3>
       <BudgetTable items={tickets} caption="Estimasi Biaya Tiket Wisata" />
       <p>Simulasi ini mengasumsikan retribusi Pantai Drini dan Pantai Sadranan cukup dibayar sekali. Konfirmasikan kepada petugas sebelum berkunjung. Tiket Tlogo Putri menggunakan referensi tarif lama.</p>
